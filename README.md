@@ -2,7 +2,13 @@
 
 单账号、轻量的 Go QQ Bot Core。通过一条 OneBot 11 通用正向 WebSocket 连接独立运行的协议端；业务由可信 Go 插件实现。
 
-Core 包含严格消息解析、Rule 路由、按会话保序的有界调度、按需一层引用补取、媒体资源管理、插件生命周期、HTTPS 管理页和日志。公开目录仅包含生产源码、SDK、构建依赖及许可证；没有业务插件、测试代码、测试脚本、离线表情名称表或私人部署资料。
+Core 包含严格消息解析、Rule 路由、按会话保序的有界调度、按需一层引用补取、媒体资源管理、插件生命周期、HTTPS 管理页和日志。
+
+## 开源范围
+
+本仓库发布 Core 生产源码、构建所需的嵌入资源、插件 SDK、构建文件及依赖、使用说明和许可证。业务及示例插件、测试及夹具、维护脚本、真实协议样本和验收记录留在项目维护环境。运行配置、Rule、凭据、日志和业务数据由部署者自行管理。
+
+QQ 和 NapCat 需独立取得和运行。公开 SDK 的表情名称只取协议上报值，名称缺失时保留数字 ID。离线表情名称表不随仓库分发。
 
 ## 构建
 
@@ -48,10 +54,10 @@ CGO_ENABLED=1 go build -mod=vendor -trimpath -o build/bot-core ./cmd/bot-core
 - `sdk.Configurable`／`sdk.ConfigurationActions` 提供插件声明的配置表单和管理操作。配置读取／保存期限 180 秒，管理操作期限 660 秒；插件须响应更早的取消和关闭期限。
 - `sdk.DocumentEditable` 独立提供文本／JSON 文档编辑。插件声明选择字段、比较修订并校验、持久化正文；Core 不编辑任意路径，不解析业务 JSON。文档最多 8 MiB，选择参数最多 16 KiB，全局两路请求，操作期限 180 秒。冲突保留编辑草稿，需重新读取核对。
 
-SDK API 仍为 1；新增公开类型会改变 Go 共享包身份。本次更新后须用公开仓库的同份 SDK 和匹配构建设置重建 Core 与全部插件；私人源码树与公开模块的二进制不能混用。更新内容见 [CHANGELOG.md](CHANGELOG.md)。
+SDK API 仍为 1。升级涉及共享包时，须用同一份公开模块源码及匹配的构建设置重建 Core 与全部原生插件。更新内容见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 许可证与协议参考
 
-项目自有代码采用 [Apache-2.0](LICENSE)，第三方依赖保留各自许可证，见 [第三方声明](THIRD_PARTY_NOTICES.md)。QQ／NapCat 独立运行，不随仓库分发。
+项目自有代码采用 [Apache-2.0](LICENSE)，第三方依赖保留各自许可证，见 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
 协议参考：[OneBot 11](https://github.com/botuniverse/onebot-11)、[NapCat 文档](https://napneko.github.io/)。
