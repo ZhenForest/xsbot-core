@@ -6,13 +6,13 @@ Core 包含严格消息解析、Rule 路由、按会话保序的有界调度、�
 
 ## 开源范围
 
-本仓库发布 Core 生产源码、构建所需的嵌入资源、插件 SDK、构建文件及依赖、使用说明和许可证。业务及示例插件、测试及夹具、维护脚本、真实协议样本和验收记录留在项目维护环境。运行配置、Rule、凭据、日志和业务数据由部署者自行管理。
+本仓库发布 Core 生产源码、构建所需的嵌入资源、插件 SDK、构建文件及依赖、使用说明和许可证。业务插件独立维护，其中 xsbot-assistant 已开源。示例插件、Core 的测试及夹具、维护脚本、真实协议样本和验收记录留在项目维护环境。运行配置、Rule、凭据、日志和业务数据由部署者自行管理。 [xsbot-assistant 公开仓库](https://github.com/ZhenForest/xsbot-assistant)
 
 QQ 和 NapCat 需独立取得和运行。公开 SDK 的表情名称只取协议上报值，名称缺失时保留数字 ID。离线表情名称表不随仓库分发。
 
 ## 构建
 
-正式运行要求 **Linux、Go 1.27.3、CGO_ENABLED=1**。依赖已包含在 vendor 中：
+在 Linux 上构建，使用 **Go 1.27.3、C 编译器（如 GCC）和 `CGO_ENABLED=1`**。Go 依赖已包含在 `vendor/` 中。
 
 ```sh
 CGO_ENABLED=1 go build -mod=vendor -trimpath -o build/bot-core ./cmd/bot-core
@@ -60,4 +60,4 @@ SDK API 仍为 1。升级涉及共享包时，须用同一份公开模块源码�
 
 项目自有代码采用 [Apache-2.0](LICENSE)，第三方依赖保留各自许可证，见 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
-协议参考：[OneBot 11](https://github.com/botuniverse/onebot-11)、[NapCat 文档](https://napneko.github.io/)。
+协议参考见 [OneBot 11](https://github.com/botuniverse/onebot-11) 和 [NapCat 文档](https://napneko.icu/)。
