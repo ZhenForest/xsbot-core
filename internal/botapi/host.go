@@ -192,6 +192,7 @@ func (h *Host) Send(ctx context.Context, target sdk.Target, parts []sdk.OutSegme
 		}
 		prepared[i].Image = &sdk.ImageSource{Path: path}
 	}
+	time.Sleep(time.Second)
 	for _, handle := range handles {
 		if _, e = handle.Path(); e != nil {
 			return zero, e
