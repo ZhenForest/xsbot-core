@@ -3,6 +3,7 @@ package router
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"regexp"
 	"sort"
@@ -55,6 +56,9 @@ func (r *Router) Stop() { r.closing.Store(true) }
 
 func New() *Router { r := &Router{disabled: map[string]bool{}}; r.current.Store(&snapshot{}); return r }
 
+// ErrRulesCommitted means the new pointer is visible but durability is uncertain.
+var ErrRulesCommitted = errors.New("规则已切换，持久化结果不确定")
+
 // Commit atomically orders the durable pointer switch and new snapshot against routing.
 func (r *Router) Commit(entries []Entry, persist func() error) error {
 	compiled, e := Compile(entries)
@@ -63,11 +67,11 @@ func (r *Router) Commit(entries []Entry, persist func() error) error {
 	}
 	r.serial.Lock()
 	defer r.serial.Unlock()
-	if e = persist(); e != nil {
+	if e = persist(); e != nil && !errors.Is(e, ErrRulesCommitted) {
 		return e
 	}
 	r.current.Store(&snapshot{Entries: compiled})
-	return nil
+	return e
 }
 func Compile(entries []Entry) ([]Entry, error) {
 	out := make([]Entry, len(entries))

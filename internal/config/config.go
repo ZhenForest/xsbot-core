@@ -3,6 +3,7 @@ package config
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"go.yaml.in/yaml/v3"
 	"io"
@@ -223,6 +224,9 @@ func Read(path string) (Config, error) {
 	}
 	return c, c.Validate()
 }
+
+var errReplaced = errors.New("committed; durability uncertain")
+
 func WriteAtomic(path string, data []byte) error {
 	dir := filepath.Dir(path)
 	f, err := os.CreateTemp(dir, ".pending-*")
@@ -249,11 +253,11 @@ func WriteAtomic(path string, data []byte) error {
 	}
 	directory, err := os.Open(dir)
 	if err != nil {
-		return fmt.Errorf("committed; durability uncertain: %w", err)
+		return fmt.Errorf("%w: %w", errReplaced, err)
 	}
 	defer directory.Close()
 	if err = directory.Sync(); err != nil {
-		return fmt.Errorf("committed; durability uncertain: %w", err)
+		return fmt.Errorf("%w: %w", errReplaced, err)
 	}
 	return nil
 }

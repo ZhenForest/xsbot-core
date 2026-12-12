@@ -23,6 +23,23 @@ func configDigest(c config.Config) string {
 	return fmt.Sprintf("%x", sum[:])
 }
 func (a *App) coreBase() string { return configDigest(a.formal) }
+
+// Read the stored candidate before redaction. Its revision includes the actual
+// token, so a credential-only edit also invalidates stale browser tabs.
+func (a *App) readCoreDraft() (coreDraft, config.Config, error) {
+	var d coreDraft
+	var c config.Config
+	data, err := os.ReadFile(filepath.Join(a.Root, "data/config_draft.yaml"))
+	if err != nil {
+		return d, c, err
+	}
+	if config.DecodeStrict(data, &d) != nil || d.Schema != 1 ||
+		config.DecodeStrict([]byte(d.Text), &c) != nil || c.Validate() != nil {
+		return d, c, fmt.Errorf("existing Core draft damaged; explicit repair required")
+	}
+	return d, c, nil
+}
+
 func (a *App) backend() admin.Backend {
 	return admin.Backend{
 		DocumentEditors: a.manager.DocumentEditors,
@@ -53,104 +70,69 @@ func (a *App) backend() admin.Backend {
 		CoreDraft: func() (any, error) {
 			a.mu.Lock()
 			defer a.mu.Unlock()
-			c := a.formal
-			data, e := os.ReadFile(filepath.Join(a.Root, "data/config_draft.yaml"))
-			base := a.coreBase()
-			if e == nil {
-				var d coreDraft
-				if e = config.DecodeStrict(data, &d); e != nil {
-					return nil, e
-				}
-				if d.Schema != 1 {
-					return nil, fmt.Errorf("invalid Core draft schema")
-				}
-				c = config.Config{}
-				if e = config.DecodeStrict([]byte(d.Text), &c); e != nil {
-					return nil, e
-				}
-				if e = c.Validate(); e != nil {
-					return nil, fmt.Errorf("invalid Core draft: %w", e)
-				}
-				base = d.Base
-				if configDigest(c) == a.coreBase() {
-					base = a.coreBase()
-				}
-			} else if !os.IsNotExist(e) {
+			d, c, e := a.readCoreDraft()
+			current := a.coreBase()
+			if os.IsNotExist(e) {
+				c, d.Base = a.formal, current
+			} else if e != nil {
 				return nil, e
 			}
-			draftDiffers := configDigest(c) != a.coreBase()
+			revision := configDigest(c)
+			if revision == current {
+				d.Base = current
+			}
 			c.Connection.Token = ""
 			formal := a.formal
 			formal.Connection.Token = ""
-			return map[string]any{"config": c, "formal": formal, "base": base, "current_base": a.coreBase(), "draft_differs": draftDiffers}, nil
+			return map[string]any{"config": c, "formal": formal, "base": d.Base, "current_base": current, "draft_revision": revision, "draft_differs": revision != current}, nil
 		},
-		RebaseCore: func(from, current string) error {
+		RebaseCore: func(from, current, revision string) error {
 			a.mu.Lock()
 			defer a.mu.Unlock()
-			if current != a.coreBase() {
-				return fmt.Errorf("formal Core changed; review again")
-			}
-			path := filepath.Join(a.Root, "data/config_draft.yaml")
-			data, e := os.ReadFile(path)
+			d, c, e := a.readCoreDraft()
 			if e != nil {
 				return e
 			}
-			var d coreDraft
-			if e = config.DecodeStrict(data, &d); e != nil || d.Schema != 1 {
-				return fmt.Errorf("Core draft damaged; explicit repair required")
-			}
-			if d.Base != from {
-				return fmt.Errorf("Core draft changed; reload before reviewing")
+			if current != a.coreBase() || d.Base != from || configDigest(c) != revision {
+				return admin.ErrCoreDraftConflict
 			}
 			d.Base = current
 			encoded, e := config.Encode(d)
 			if e != nil {
 				return e
 			}
-			return config.WriteAtomic(path, encoded)
+			return config.WriteAtomic(filepath.Join(a.Root, "data/config_draft.yaml"), encoded)
 		},
-		SaveCore: func(data []byte) error {
+		SaveCore: func(data []byte) (string, error) {
 			a.mu.Lock()
 			defer a.mu.Unlock()
 			var request struct {
-				Base   string        `json:"base"`
-				Config config.Config `json:"config"`
+				Base     string        `json:"base"`
+				Revision string        `json:"draft_revision"`
+				Config   config.Config `json:"config"`
 			}
 			if e := config.DecodeWebJSON(data, &request); e != nil {
-				return e
+				return "", e
 			}
-			if request.Base != a.coreBase() {
-				return fmt.Errorf("stale Core baseline")
+			current := a.coreBase()
+			if request.Base != current {
+				return "", admin.ErrCoreDraftConflict
 			}
-			path := filepath.Join(a.Root, "data/config_draft.yaml")
-			preservedToken := a.formal.Connection.Token
-			if previous, e := os.ReadFile(path); e == nil {
-				var prior coreDraft
-				if e = config.DecodeStrict(previous, &prior); e != nil {
-					return fmt.Errorf("existing Core draft damaged; repair required")
-				}
-				if prior.Schema != 1 {
-					return fmt.Errorf("invalid Core draft schema")
-				}
-				var priorConfig config.Config
-				if config.DecodeStrict([]byte(prior.Text), &priorConfig) != nil || priorConfig.Validate() != nil {
-					return fmt.Errorf("existing Core draft damaged; explicit repair required")
-				}
-				if prior.Base != request.Base {
-					var applied config.Config
-					if config.DecodeStrict([]byte(prior.Text), &applied) != nil || configDigest(applied) != a.coreBase() {
-						return fmt.Errorf("Core draft baseline conflict")
-					}
-				}
-				preservedToken = priorConfig.Connection.Token
-			} else if !os.IsNotExist(e) {
-				return e
+			prior, previous, e := a.readCoreDraft()
+			if os.IsNotExist(e) {
+				previous = a.formal
+			} else if e != nil {
+				return "", e
+			}
+			revision := configDigest(previous)
+			if request.Revision != revision || (prior.Base != current && revision != current) {
+				return "", admin.ErrCoreDraftConflict
 			}
 			if request.Config.Connection.Token == "" {
-				request.Config.Connection.Token = preservedToken
+				request.Config.Connection.Token = previous.Connection.Token
 			}
 			if e := request.Config.Validate(); e != nil {
-				return e
+				return "", e
 			}
 			present := map[string]bool{}
 			for _, p := range request.Config.Plugins {
@@ -158,43 +140,35 @@ func (a *App) backend() admin.Backend {
 			}
 			for _, p := range a.formal.Plugins {
 				if a.installed[p.ID] && !present[p.ID] {
-					return fmt.Errorf("only missing plugin entries may be removed")
+					return "", fmt.Errorf("only missing plugin entries may be removed")
 				}
 			}
 			text, e := config.Encode(request.Config)
 			if e != nil {
-				return e
+				return "", e
 			}
 			d := coreDraft{Schema: 1, Base: request.Base, Text: string(text)}
-			encoded, _ := config.Encode(d)
-			return config.WriteAtomic(path, encoded)
+			encoded, e := config.Encode(d)
+			if e != nil {
+				return "", e
+			}
+			if e = config.WriteAtomic(filepath.Join(a.Root, "data/config_draft.yaml"), encoded); e != nil {
+				return "", e
+			}
+			return configDigest(request.Config), nil
 		},
-		ApplyCore: func() error {
+		ApplyCore: func(revision string) error {
 			a.mu.Lock()
 			defer a.mu.Unlock()
 			if a.closing.Load() {
 				return fmt.Errorf("closing")
 			}
-			data, e := os.ReadFile(filepath.Join(a.Root, "data/config_draft.yaml"))
+			d, c, e := a.readCoreDraft()
 			if e != nil {
 				return e
 			}
-			var d coreDraft
-			if e = config.DecodeStrict(data, &d); e != nil {
-				return e
-			}
-			if d.Schema != 1 {
-				return fmt.Errorf("invalid Core draft schema")
-			}
-			if d.Base != a.coreBase() {
-				return fmt.Errorf("Core baseline conflict")
-			}
-			var c config.Config
-			if e = config.DecodeStrict([]byte(d.Text), &c); e != nil {
-				return e
-			}
-			if e = c.Validate(); e != nil {
-				return e
+			if d.Base != a.coreBase() || configDigest(c) != revision {
+				return admin.ErrCoreDraftConflict
 			}
 			seen := map[int64]bool{}
 			for _, plugin := range c.Plugins {

@@ -6,6 +6,7 @@ import (
 	"crypto/tls"
 	"embed"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -21,6 +22,8 @@ import (
 //go:embed index.html
 var assets embed.FS
 
+var ErrCoreDraftConflict = errors.New("Core 草稿或正式配置已变化，请刷新后核对再操作")
+
 type Backend struct {
 	DocumentEditors           func(context.Context, string) ([]sdk.DocumentEditor, error)
 	ReadDocument              func(context.Context, string, string, string) (sdk.Document, error)
@@ -30,9 +33,9 @@ type Backend struct {
 	PluginConfigurationAction func(context.Context, string, string, string, string) (string, error)
 	State                     func() any
 	CoreDraft                 func() (any, error)
-	SaveCore                  func([]byte) error
-	ApplyCore                 func() error
-	RebaseCore                func(string, string) error
+	SaveCore                  func([]byte) (string, error)
+	ApplyCore                 func(string) error
+	RebaseCore                func(string, string, string) error
 	RuleDraft                 func(string) (config.Draft, error)
 	RuleCurrent               func(string) (any, error)
 	RuleRevision              func() string
@@ -81,7 +84,13 @@ func reply(w http.ResponseWriter, status int, value any) {
 	w.WriteHeader(status)
 	json.NewEncoder(w).Encode(config.WebValue(value))
 }
-func problem(w http.ResponseWriter, e error) { reply(w, 400, map[string]any{"error": e.Error()}) }
+func problem(w http.ResponseWriter, e error) {
+	status := http.StatusBadRequest
+	if errors.Is(e, ErrCoreDraftConflict) {
+		status = http.StatusConflict
+	}
+	reply(w, status, map[string]any{"error": e.Error()})
+}
 func requestJSON(r *http.Request, out any) error {
 	data, e := requestBody(r)
 	if e != nil {
@@ -181,28 +190,38 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request) {
 		reply(w, 200, value)
 	case r.URL.Path == "/api/core" && r.Method == "POST":
 		data, e := requestBody(r)
+		var revision string
 		if e == nil {
-			e = s.Backend.SaveCore(data)
+			revision, e = s.Backend.SaveCore(data)
 		}
 		if e != nil {
 			problem(w, e)
 			return
 		}
-		reply(w, 200, map[string]bool{"saved": true})
+		reply(w, 200, map[string]any{"saved": true, "draft_revision": revision})
 	case r.URL.Path == "/api/core/apply" && r.Method == "POST":
 		if s.Backend.Initializing() {
 			http.Error(w, "initializing; drafts only", 409)
 			return
 		}
-		if e = s.Backend.ApplyCore(); e != nil {
+		var body struct {
+			Revision string `json:"draft_revision"`
+		}
+		if e = requestJSON(r, &body); e == nil {
+			e = s.Backend.ApplyCore(body.Revision)
+		}
+		if e != nil {
 			problem(w, e)
 			return
 		}
 		reply(w, 200, map[string]bool{"restart_required": true})
 	case r.URL.Path == "/api/core/rebase" && r.Method == "POST":
-		var body struct{ From, Current string }
+		var body struct {
+			From, Current string
+			Revision      string `json:"draft_revision"`
+		}
 		if e = requestJSON(r, &body); e == nil {
-			e = s.Backend.RebaseCore(body.From, body.Current)
+			e = s.Backend.RebaseCore(body.From, body.Current, body.Revision)
 		}
 		if e != nil {
 			problem(w, e)

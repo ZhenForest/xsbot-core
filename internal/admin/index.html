@@ -4,30 +4,106 @@
 *{box-sizing:border-box}[hidden],.hidden{display:none!important}body{margin:0}main{max-width:1120px;margin:0 auto;padding:36px 28px 64px}
 .page-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}.brand{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:14px;background:#2563eb;color:white;font-weight:750;letter-spacing:-2px;font-size:22px}.eyebrow{font-size:12px;color:#52667f;letter-spacing:.12em}h1{margin:0;font-size:26px;letter-spacing:-.03em}h2{margin:0 0 12px;font-size:20px}h3{font-size:17px;margin:24px 0 12px}p{margin:10px 0 18px}section{background:#fff;padding:26px;border:1px solid #e0e7f0;border-radius:16px;margin:20px 0;box-shadow:0 3px 12px #1c365207;scroll-margin-top:90px}
 .section-nav{position:sticky;top:12px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;padding:8px;border:1px solid #dce5f0;border-radius:12px;background:#fffffffa;box-shadow:0 4px 16px #1c36520a}.section-nav a{padding:7px 12px;text-decoration:none;border-radius:7px;color:#52667f;font-size:14px;font-weight:600}.section-nav a:hover,.section-nav a:focus-visible{background:#eff5ff;color:#1d4ed8}
-label{display:block;margin:14px 0;font-weight:500}input,select,textarea,button{font:inherit;padding:9px 12px;border:1px solid #bdcadb;border-radius:8px}input,select,textarea{color:inherit;background:#fff;min-width:0;max-width:100%}input:not([type=checkbox]),select{margin-left:6px}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;cursor:pointer}textarea{display:block;width:100%;min-height:180px;resize:vertical;font:14px/1.65 ui-monospace,Consolas,monospace}input:hover,select:hover,textarea:hover{border-color:#899eb8}:focus-visible{outline:3px solid #93b9ff;outline-offset:3px}input:focus,select:focus,textarea:focus{border-color:#2563eb}input:invalid,textarea:invalid{border-color:#b42318}
+label{display:block;margin:14px 0;font-weight:500}input,select,textarea,button{font:inherit;padding:9px 12px;border:1px solid #bdcadb;border-radius:8px}input,select,textarea{color:inherit;background:#fff;min-width:0;max-width:100%}input:not([type=checkbox]),select{margin-left:6px}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;cursor:pointer}textarea{display:block;width:100%;min-height:180px;resize:vertical;font:14px/1.65 ui-monospace,Consolas,monospace}input:hover,select:hover,textarea:hover{border-color:#899eb8}:focus-visible{outline:3px solid #93b9ff;outline-offset:3px}input:focus,select:focus,textarea:focus{border-color:#2563eb}input:not(#login input):invalid,textarea:invalid,#login input:user-invalid{border-color:#b42318}
 button{cursor:pointer;background:#f6f8fc;color:#324963;margin:6px 6px 6px 0;font-weight:550;min-height:42px}button:hover:not(:disabled){background:#eaf0fa;border-color:#93a9c5}button:disabled{cursor:not-allowed;opacity:.5}button.primary{background:#2563eb;border-color:#2563eb;color:#fff}button.primary:hover:not(:disabled){background:#1d4ed8;border-color:#1d4ed8}button.danger{color:#b42318;background:#fff6f5;border-color:#efcdc8}a{color:#1d4ed8;text-underline-offset:3px}section>a{display:inline-block;margin:8px}
-fieldset{min-width:0;border:1px solid #dce5f0;border-radius:10px;margin:18px 0;padding:16px 20px}legend{padding:0 8px;font-weight:650;color:#415975}fieldset fieldset{background:#fafcff}small{color:#60738b;font-size:13px}.row{border-left:3px solid #b6cdf2;border-radius:0 8px 8px 0;background:#f8faff;margin:14px 0;padding:14px 16px}.row strong{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 ui-monospace,Consolas,monospace}#state{background:#f5f8fd;border:1px solid #e0e8f3;border-radius:10px;padding:18px}#notice{position:sticky;top:12px;z-index:6;color:#9b3028;background:#fff6ed;border:1px solid #f1d8bd;border-radius:10px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere}#notice:empty{display:none}body:has(#notice:not(:empty)) .section-nav{position:static}details{margin-top:18px}summary{cursor:pointer;color:#415975;font-weight:550}table{font-size:13px;margin-top:14px}th{text-align:left;background:#eef3fa;padding:10px;min-width:140px}#configcompare{margin-top:12px}#yaml{margin:18px 0;min-height:340px;tab-size:2}#logrows{background:#172638;color:#dbe8fa;padding:18px 20px;border-radius:10px;min-height:120px;max-height:560px;overflow:auto}#logpage{color:#60738b;font-size:13px}#login{max-width:440px;margin:48px auto}#login input{display:block;width:100%;margin:6px 0 0}#login button{width:100%;margin-top:16px}#pluginsettings:empty{display:none}#pluginsettings{border-top:1px solid #e0e7f0;margin-top:20px}.page-footer{text-align:center;color:#728298;font-size:12px;margin-top:32px}
-@media(max-width:640px){main{padding:22px 14px 40px}.page-header{gap:12px;margin-bottom:20px}h1{font-size:23px}section{padding:20px 16px;border-radius:12px}fieldset{padding:12px;margin:16px 0}.row{padding:12px}.section-nav{gap:2px;top:6px}.section-nav a{padding:6px 9px;font-size:13px}input:not([type=checkbox]),select{display:block;width:100%;margin:6px 0 0}button{max-width:100%;white-space:normal}#login{margin:24px auto}th{min-width:120px}#notice{top:6px}section{scroll-margin-top:120px}}
+fieldset{min-width:0;border:1px solid #dce5f0;border-radius:10px;margin:18px 0;padding:16px 20px}legend{padding:0 8px;font-weight:650;color:#415975}fieldset fieldset{background:#fafcff}small{color:#60738b;font-size:13px}.row{border-left:3px solid #b6cdf2;border-radius:0 8px 8px 0;background:#f8faff;margin:14px 0;padding:14px 16px}.row strong{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 ui-monospace,Consolas,monospace}#notice{position:sticky;top:12px;z-index:6;color:#9b3028;background:#fff6ed;border:1px solid #f1d8bd;border-radius:10px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere}#notice:empty{display:none}body:has(#notice:not(:empty)) .section-nav{position:static}details{margin-top:18px}summary{cursor:pointer;color:#415975;font-weight:550}table{font-size:13px;margin-top:14px}th{text-align:left;background:#eef3fa;padding:10px;min-width:140px}#configcompare{margin-top:12px}#yaml{margin:18px 0;min-height:340px;tab-size:2}#logrows{background:#172638;color:#dbe8fa;padding:18px 20px;border-radius:10px;min-height:120px;max-height:560px;overflow:auto}#logpage{color:#60738b;font-size:13px}#login{max-width:440px}#login input{display:block;width:100%;margin:6px 0 0}#login button{width:100%;margin-top:16px}#pluginsettings:empty{display:none}#pluginsettings{border-top:1px solid #e0e7f0;margin-top:20px}.page-footer{text-align:center;color:#728298;font-size:12px;margin-top:32px}
+@media(max-width:640px){main{padding:22px 14px 40px}.page-header{gap:12px;margin-bottom:20px}h1{font-size:23px}section{padding:20px 16px;border-radius:12px}fieldset{padding:12px;margin:16px 0}.row{padding:12px}.section-nav{gap:2px;top:6px}.section-nav a{padding:6px 9px;font-size:13px}input:not([type=checkbox]),select{display:block;width:100%;margin:6px 0 0}button{max-width:100%;white-space:normal}th{min-width:120px}#notice{top:6px}section{scroll-margin-top:120px}}
+/* Overview and form layout */
+body{font-family:system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif}
+.brand{background:linear-gradient(140deg,#3976fa,#2151cf);box-shadow:0 4px 10px #2151cf24}
+.page-header h1{line-height:1.35}.eyebrow{font-weight:650;color:#45628c}
+#signout{margin-left:auto;background:white;flex:none;white-space:nowrap}
+main:has(#panel[hidden]){max-width:496px;padding-top:clamp(32px,12vh,144px)}
+main:has(#panel[hidden]) .page-header{justify-content:center}
+#login{margin:26px auto}#login p{margin-top:0}
+.section-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center}
+.section-nav a{padding:8px 4px}
+.section-nav a[aria-current]{color:#1d4ed8;background:#eaf1ff}
+#notice{max-height:30vh;overflow:auto}
+#notice.info{color:#204988;background:#eef5ff;border-color:#cadcf6}
+.section-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.section-head h2{margin:0 auto 0 0}
+.section-head button{margin:0;min-height:36px;padding:6px 12px;font-size:14px}
+.section-head a{font-size:14px;margin-right:8px}
+#summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f5f8fd;border-radius:10px;padding:16px 0}
+.metric{padding:0 22px}.metric+.metric{border-left:1px solid #dae4f2}
+.metric small{display:block;margin-bottom:4px}
+.signal{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+.metric .signal{font-size:17px}
+.signal:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:currentColor}
+.good{color:#087456}.warn{color:#995508}.bad,.problem{color:#b42318}.muted{color:#617189}
+.plugin-line{display:grid;grid-template-columns:minmax(0,1fr) 30% 22%;align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid #e5ebf3;font-size:14px}
+.plugin-line>:last-child{text-align:right}
+.plugin-line:first-child{padding-top:18px;font-weight:500;color:#617189;font-size:13px}
+.plugin-line strong,.problem,#revision,legend,section p{overflow-wrap:anywhere}
+#revision{display:block;margin-top:14px}#revision code{font-family:Consolas,monospace}
+#overview details{margin-top:12px;font-size:14px}
+#pluginmanagement .row,#coreform .row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#pluginmanagement strong,#coreform .row strong{margin-right:auto}
+#pluginmanagement button,#coreform .row label{margin:0}
+#coreform .row p{flex-basis:100%;margin:0}
+#coreform .row input:not([type=checkbox]){width:105px}
+#coreform>fieldset,.filters,.account-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.filters{grid-template-columns:1fr 2fr 2fr}.filters,.account-fields{margin-bottom:12px}
+#coreform>fieldset>:is(small,p,.row),#coreform>fieldset>label:has(input[type=password]){grid-column:1/-1}
+#coreform>fieldset>:is(label,p,.row),.filters label,.account-fields label{margin:0}
+#coreform>fieldset>small{margin-top:-9px}
+:is(#coreform,#pluginsettings,#plugindocuments,.filters,.account-fields) label:not(.row > label) input:not([type=checkbox]),.filters select{display:block;width:100%;margin:5px 0 0}
+#pluginsettings small,#plugindocuments small{display:block;margin-top:-8px;margin-bottom:12px}
+#plugindocuments textarea+small{margin-top:4px}
+#rules>small{display:block;margin-top:8px}
+#logs>p,#coreconfig>p,#plugins>p,#account>p{color:#52667f;font-size:14px}
+@media(max-width:760px){
+ .section-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px}
+ section{scroll-margin-top:118px}
+ .section-head a{order:1;flex-basis:100%}
+ .metric{padding:0 12px}
+ #coreform>fieldset,.filters,.account-fields{grid-template-columns:minmax(0,1fr)}
+ #coreform .row strong,#pluginmanagement strong,#coreform .row label{flex-basis:100%}
+ #coreform .row input:not([type=checkbox]){width:100%}
+}
+@media(max-width:560px){
+ .brand{width:40px;height:40px;border-radius:11px}
+ .page-header{gap:9px}
+ .page-header h1{font-size:21px}
+ .eyebrow{font-size:10px;letter-spacing:.05em}
+ #signout{padding:7px 10px;font-size:13px}
+ #revision code{font-size:12px}
+ .section-nav a{font-size:13px;white-space:nowrap}
+ #summary{grid-template-columns:1fr;padding:4px 14px}
+ .metric{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0}
+ .metric+.metric{border-left:0;border-top:1px solid #dae4f2}
+ .metric small{margin:0}.metric .signal{font-size:15px}
+ .plugin-line{font-size:13px;grid-template-columns:minmax(0,1fr) 33% 40px;padding:10px 0}
+ .section-head{gap:8px}.section-head button{padding:6px 8px;font-size:13px}
+ .section-head h2{font-size:18px}
+ input,select,textarea{font-size:16px}
+}
+@media(max-width:360px){main:has(#login[hidden]) .eyebrow span{display:none}.section-nav a{font-size:12px}}
 </style>
-<main><header class="page-header"><span class="brand" aria-hidden="true">xs</span><div><div class="eyebrow">XSBOT · CONTROL PANEL</div><h1>机器人管理</h1></div></header><p id="notice" role="status" aria-live="polite"></p><section id="login"><h2>登录管理台</h2><p><small>使用管理员账号登录，管理 Core、插件与规则。</small></p><form onsubmit="login();return false"><label>用户名 <input id="username" autocomplete="username" required></label><label>密码 <input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">登录</button></form></section>
-<div id="panel" hidden><nav id="navigation" class="section-nav" aria-label="管理页面导航"><a href="#overview">运行状态</a><a href="#coreconfig">Core 配置</a><a href="#plugins">插件管理</a><a href="#rules">插件与规则</a><a href="#logs">日志</a><a href="#account">管理员账号</a></nav><section id="account"><h2>管理员账号</h2><p>首次登录需先设置新密码，至少 12 个字符。修改后重新登录。</p><label>用户名 <input id="newname" autocomplete="username"></label><label>新密码 <input id="newpass" type="password" autocomplete="new-password"></label><button class="primary" onclick="changeAccount()">保存账号</button><button onclick="logout()">退出</button></section>
-<div id="work"><section id="overview"><h2>运行状态</h2><button onclick="loadState()">刷新状态</button><button class="danger" onclick="api('/api/restart','POST',{}).then(()=>note('正在重启 Core，请稍后重新登录')).catch(fail)">重启 Core</button><a id="napcat" target="_blank" rel="noopener">打开 NapCat 管理界面</a><pre id="state"></pre><details><summary>对照运行配置、正式配置与编辑草稿</summary><div id="configcompare" style="overflow-x:auto"></div></details></section>
-<section id="coreconfig"><h2>Core 配置</h2><p>保存仅修改草稿；更新正式配置后需重启。连接凭据不会回显，留空表示保留。</p><div id="coreform"></div><button class="primary" onclick="saveCore()">保存草稿</button><button onclick="api('/api/core/apply','POST',{}).then(()=>note('正式配置已更新，等待重启生效')).catch(fail)">更新 Core 配置</button><button onclick="reviewCore()">查看当前正式配置</button><button onclick="rebaseCore()">已核对，保留草稿继续编辑</button><pre id="corebaseline" hidden></pre></section>
+<main><header class="page-header"><span class="brand" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="5" y="9" width="22" height="17" rx="6"/><path d="M16 9V5m-4 11v3m8-3v3M2 16v3m28-3v3"/><circle cx="16" cy="4" r="1" fill="currentColor"/></svg></span><div><div class="eyebrow">XSBOT<span> · CONTROL PANEL</span></div><h1>机器人管理</h1></div><button id="signout" hidden onclick="logout()">退出登录</button></header><p id="notice" role="status" aria-live="polite"></p><section id="login"><h2>登录管理台</h2><p><small>使用管理员账号登录，管理 Core、插件与规则。</small></p><form onsubmit="login();return false"><label>用户名 <input id="username" autocomplete="username" required></label><label>密码 <input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">登录</button></form></section>
+<div id="panel" hidden><nav id="navigation" class="section-nav" aria-label="管理页面导航"><a href="#overview">运行状态</a><a href="#coreconfig">Core 配置</a><a href="#plugins">插件管理</a><a href="#rules">插件与规则</a><a href="#logs">日志</a><a href="#account">管理员账号</a></nav>
+<div id="work"><section id="overview"><div class="section-head"><h2>运行状态</h2><a id="napcat" target="_blank" rel="noopener">NapCat 管理界面 ↗</a><button onclick="loadState()">刷新状态</button><button class="danger" onclick="api('/api/restart','POST',{}).then(()=>note('正在重启 Core，请稍后重新登录')).catch(fail)">重启 Core</button></div><div id="summary" aria-live="polite"></div><div id="state"></div><small id="revision"></small><details><summary>对照运行配置、正式配置与编辑草稿</summary><div id="configcompare" style="overflow-x:auto"></div></details></section>
+<section id="coreconfig"><h2>Core 配置</h2><p>保存仅修改草稿；更新正式配置后需重启。连接凭据不会回显，留空表示保留。</p><div id="coreform"></div><button class="primary" onclick="saveCore()">保存草稿</button><button onclick="applyCore()">更新 Core 配置</button><button onclick="reviewCore()">查看当前正式配置</button><button onclick="rebaseCore()">已核对，保留草稿继续编辑</button><pre id="corebaseline" hidden></pre></section>
 <section id="plugins"><h2>插件管理</h2><p>插件按能力提供配置和文档编辑入口。保存不会修改 Core Rule。</p><button onclick="loadPluginManagement().catch(fail)">刷新插件列表</button><div id="pluginmanagement"></div><div id="pluginsettings"></div><div id="plugindocuments"></div></section>
-<section id="rules"><h2>插件与规则</h2><label>插件 <select id="plugin" onchange="loadRule()"></select></label><button onclick="addRule()">添加规则</button><button onclick="toForm()">切换表单</button><button onclick="toYAML()">切换 YAML</button><div id="ruleform"></div><textarea id="yaml" hidden spellcheck="false"></textarea><button class="primary" onclick="saveRule()">保存规则草稿</button><button onclick="applyRule()">更新此插件规则</button><button onclick="reviewRule()">查看当前正式规则</button><button onclick="rebaseRule()">已核对，保留规则草稿继续编辑</button><pre id="rulebaseline" hidden></pre><small>权限名单为空表示拒绝。规则更新不会提交 Core 草稿。</small></section>
-<section id="logs"><h2>日志</h2><p>最新记录在前，每页最多 100 条；仅翻页时获取旧记录。翻页固定本次快照，刷新才获取新日志；快照保留 5 分钟。</p><label>级别 <select id="level" onchange="logs(true)"><option value="">全部</option><option>INFO</option><option>DEBUG</option><option>WARN</option><option>ERROR</option></select> 插件 <input id="logplugin" onchange="logs(true)"> 关键词 <input id="keyword" onchange="logs(true)"></label><button id="logrefresh" onclick="logs(true)">刷新最新日志</button><button id="logprev" disabled onclick="logs(false,Math.max(0,offset-100))">上一页（较新）</button><button id="lognext" disabled onclick="logs(false,offset+100)">下一页（较旧）</button><a href="/api/logs/download">下载完整日志快照</a><p id="logpage"></p><pre id="logrows"></pre></section></div></div><footer class="page-footer">xsbot · 个人机器人管理台</footer></main>
+<section id="rules"><h2>插件与规则</h2><label>插件 <select id="plugin" onchange="loadRule()"></select></label><button onclick="ruleAction(addRule)">添加规则</button><button onclick="ruleAction(showRuleForm)">切换表单</button><button onclick="ruleAction(toYAML)">切换 YAML</button><div id="ruleform"></div><textarea id="yaml" hidden spellcheck="false"></textarea><button class="primary" onclick="saveRule()">保存规则草稿</button><button onclick="applyRule()">更新此插件规则</button><button onclick="ruleAction(reviewRule)">查看当前正式规则</button><button onclick="ruleAction(rebaseRule)">已核对，保留规则草稿继续编辑</button><pre id="rulebaseline" hidden></pre><small>权限名单为空表示拒绝。规则更新不会提交 Core 草稿。</small></section>
+<section id="logs"><h2>日志</h2><p>最新记录在前，每页最多 100 条；仅翻页时获取旧记录。翻页固定本次快照，刷新才获取新日志；快照保留 5 分钟。</p><div class="filters"><label>级别 <select id="level" onchange="logs(true)"><option value="">全部</option><option>INFO</option><option>DEBUG</option><option>WARN</option><option>ERROR</option></select></label><label>插件 <input id="logplugin" onchange="logs(true)"></label><label>关键词 <input id="keyword" onchange="logs(true)"></label></div><button id="logrefresh" onclick="logs(true)">刷新最新日志</button><button id="logprev" disabled onclick="logs(false,Math.max(0,offset-100))">上一页（较新）</button><button id="lognext" disabled onclick="logs(false,offset+100)">下一页（较旧）</button><a href="/api/logs/download">下载完整日志快照</a><p id="logpage"></p><pre id="logrows"></pre></section></div>
+<section id="account"><h2>管理员账号</h2><p>首次登录需先设置新密码，至少 12 个字符。修改后重新登录。</p><div class="account-fields"><label>用户名 <input id="newname" autocomplete="username"></label><label>新密码 <input id="newpass" type="password" autocomplete="new-password"></label></div><button class="primary" onclick="changeAccount()">保存账号</button></section></div><footer class="page-footer">xsbot · 个人机器人管理台</footer></main>
 <script>
 let csrf='',core={},base='',draft=null,form=null,mode='yaml',offset=0,installed={},coreReview=null,ruleReview=null;
+let coreRevision='',ruleRequest=0,ruleLoading=false,ruleBusy=false;
 let ruleID='',ruleSavedText='',ruleSavedForm='',coreSaved='',runtimeState=null,coreDraftDiffers=false,logSnapshot='',logMore=false,logRequest=0;
-const $=id=>document.getElementById(id),note=t=>$('notice').textContent=t,fail=e=>note(e.message||String(e));
-const coreRebaseButton=document.querySelector('button[onclick="rebaseCore()"]'),ruleRebaseButton=document.querySelector('button[onclick="rebaseRule()"]');
+const $=id=>document.getElementById(id);
+function note(text,error=false){$('notice').className=error?'':'info';$('notice').textContent=text}
+function fail(e){note(e.message||String(e),true)}
+const coreRebaseButton=document.querySelector('button[onclick="rebaseCore()"]'),ruleRebaseButton=document.querySelector('button[onclick="ruleAction(rebaseRule)"]');
 coreRebaseButton.hidden=true;ruleRebaseButton.hidden=true;
-async function api(path,method='GET',body){let r=await fetch(path,{method,credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Error(await r.text());return r.json()}
+async function api(path,method='GET',body){let r=await fetch(path,{method,credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Object.assign(Error(await r.text()),{status:r.status});return r.json()}
 async function login(){try{let v=await api('/api/login','POST',{Username:$('username').value,Password:$('password').value});$('password').value='';csrf=v.csrf;show(v.temporary)}catch(e){fail(e)}}
-async function show(temporary){$('login').hidden=true;$('panel').hidden=false;$('work').hidden=temporary;$('navigation').hidden=temporary;$('newname').value=$('username').value;note(temporary?'请先修改临时密码':'');if(!temporary){await loadState();await loadCore();await loadPluginManagement().catch(fail);await logs(true)}}
+async function show(temporary){$('login').hidden=true;$('signout').hidden=false;$('panel').hidden=false;$('work').hidden=temporary;$('navigation').hidden=temporary;$('newname').value=$('username').value;note(temporary?'请先修改临时密码':'');if(!temporary){await loadState();await loadCore();await loadPluginManagement().catch(fail);await logs(true);highlightSection()}}
 async function logout(){try{await api('/api/logout','POST',{});location.reload()}catch(e){fail(e)}}
 async function changeAccount(){try{await api('/api/account','POST',{Username:$('newname').value,Password:$('newpass').value});location.reload()}catch(e){fail(e)}}
-async function loadState(){try{let s=await api('/api/state');runtimeState=s;installed=s.installed||{};renderState();$('napcat').href='https://'+location.hostname+':6099/webui/';let selected=ruleID||$('plugin').value;$('plugin').replaceChildren();for(let p of s.plugins||[]){let o=document.createElement('option');o.value=p.ID;o.textContent=p.ID+(!installed[p.ID]?'（文件缺失）':p.Enabled?'':'（正式配置停用）');$('plugin').append(o)}if(selected&&![...$('plugin').options].some(o=>o.value===selected)){let o=document.createElement('option');o.value=selected;o.textContent=selected+'（保留当前编辑）';$('plugin').append(o)}if(selected)$('plugin').value=selected;if(!ruleID&&$('plugin').value)await loadRule()}catch(e){fail(e)}}
+async function loadState(){try{let s=await api('/api/state');runtimeState=s;installed=s.installed||{};renderState();$('napcat').href='https://'+location.hostname+':6099/webui/';let selected=ruleLoading?$('plugin').value:ruleID||$('plugin').value;$('plugin').replaceChildren();for(let p of s.plugins||[]){let o=document.createElement('option');o.value=p.ID;o.textContent=p.ID+(!installed[p.ID]?'（文件缺失）':p.Enabled?'':'（正式配置停用）');$('plugin').append(o)}if(selected&&![...$('plugin').options].some(o=>o.value===selected)){let o=document.createElement('option');o.value=selected;o.textContent=selected+'（保留当前编辑）';$('plugin').append(o)}if(selected)$('plugin').value=selected;if(!ruleID&&!ruleLoading&&$('plugin').value)await loadRule()}catch(e){fail(e)}}
 const labels={Connection:'OneBot 连接',WS:'连接地址',Token:'连接凭据',APISeconds:'API 超时（秒）',ConnectSeconds:'建连超时（秒）',EventBytes:'单事件上限（字节）',ResponseBytes:'API 回包上限（字节）',Buffer:'事件缓冲条数',SelfMessages:'处理自身消息',Media:'媒体',Enabled:'启用',ResourceBytes:'单资源上限（字节）',CapacityBytes:'缓存预算（字节）',Downloads:'同时下载数量',DownloadSeconds:'下载期限（秒）',TTLSeconds:'缓存有效期（秒）',ScanSeconds:'清理间隔（秒）',Web:'管理界面',Port:'端口',PublicIP:'服务器公网 IP',InitialUsername:'首次安装用户名',CloseSeconds:'关闭期限（秒）',LogLevel:'日志级别',Plugins:'插件'};
 const capacityUnits={EventBytes:[1024n,'KiB'],ResponseBytes:[1048576n,'MiB'],ResourceBytes:[1048576n,'MiB'],CapacityBytes:[1048576n,'MiB']};
 function capacityLabel(key){return labels[key].replace('字节',capacityUnits[key][1])}
@@ -35,7 +111,50 @@ function formatCapacity(raw,unit){let n=BigInt(raw),text=String(n/unit),r=n%unit
 function parseCapacity(text,unit){let m=/^(\d+)(?:\.(\d+))?$/.exec(text.trim());if(!m)throw Error('容量须为正数，可以填写小数');let places=10n**BigInt((m[2]||'').length),n=BigInt(m[1]+(m[2]||''))*unit;if(n%places)throw Error('该容量不能精确换算为整数字节');n/=places;if(n<1n||n>9223372036854775807n)throw Error('容量超出正整数范围');return String(n)}
 function ruleDirty(){return !!draft&&(mode==='form'?JSON.stringify(form)!==ruleSavedForm:$('yaml').value!==ruleSavedText)}
 function checkRuleDiscard(){return !ruleDirty()||confirm('当前规则有尚未保存的修改。放弃这些修改并切换吗？')}
-function renderState(){if(!runtimeState)return;let s=runtimeState,connections={disconnected:'未连接',connecting:'连接中',connected:'已连接',closing:'关闭中'},states={initializing:'初始化中',ready:'已初始化',initialization_failed:'初始化失败'};let lines=['Core：'+(s.closing?'关闭中':s.initializing?'初始化中':'已就绪'),'OneBot：'+(connections[s.connection]||s.connection),'正式配置：'+(s.restart_required?'有更改，等待重启生效':'已在运行中生效'),'规则修订：'+s.rule_revision];for(let p of s.running_config?.Plugins||[]){let status=!installed[p.ID]?'文件缺失':!p.Enabled?'运行配置停用':states[s.plugin_states?.[p.ID]]||'本次运行不可用';lines.push('插件 '+p.ID+'：'+status+'；运行优先级 '+p.Priority)}for(let [id,reason] of Object.entries(s.rule_problems||{}))lines.push('规则问题 '+id+'：'+reason);$('state').textContent=lines.join('\n');renderConfigComparison()}
+function renderState(){
+ if(!runtimeState)return;
+ const s=runtimeState, summary=$('summary'), list=$('state');
+ summary.replaceChildren();list.replaceChildren();
+ function part(tag,text,style=''){
+  const node=document.createElement(tag);node.className=style;node.textContent=text;return node
+ }
+ function metric(label,value,tone){
+  const cell=part('div','','metric');
+  cell.append(part('small',label),part('span',value,'signal '+tone));summary.append(cell)
+ }
+ const connections={disconnected:'未连接',connecting:'连接中',connected:'已连接',closing:'关闭中'};
+ metric('Core',s.closing?'关闭中':s.initializing?'初始化中':'已就绪',s.closing||s.initializing?'warn':'good');
+ metric('OneBot',connections[s.connection]||s.connection||'未知',s.connection==='connected'?'good':s.connection==='disconnected'?'bad':'warn');
+ metric('正式配置',s.restart_required?'等待重启生效':'已生效',s.restart_required?'warn':'good');
+ const plugins=s.running_config?.Plugins||[];
+ if(plugins.length){
+  const head=part('div','','plugin-line');
+  head.append(part('span','插件'),part('span','运行状态'),part('span','优先级'));list.append(head)
+ }
+ for(const p of plugins){
+  const [label,tone]=!installed[p.ID]?['文件缺失','bad']:!p.Enabled?['运行配置停用','muted']:
+   ({initializing:['初始化中','warn'],ready:['已初始化','good'],initialization_failed:['初始化失败','bad']}[s.plugin_states?.[p.ID]]||['本次运行不可用','warn']);
+  const row=part('div','','plugin-line');
+  row.append(part('strong',p.ID),part('span',label,'signal '+tone),part('span',p.Priority));list.append(row)
+ }
+ for(const [id,reason] of Object.entries(s.rule_problems||{}))list.append(part('p','规则问题 '+id+'：'+reason,'problem'));
+ $('revision').replaceChildren(part('span','规则修订　'),part('code',s.rule_revision||'未知'));
+ renderConfigComparison()
+}
+function highlightSection(){
+ const nav=$('navigation');
+ if(nav.hidden||$('panel').hidden)return;
+ const links=nav.querySelectorAll('a'), threshold=nav.offsetHeight+52;
+ let active=links[0];
+ for(const link of links)if($(link.hash.slice(1)).getBoundingClientRect().top<=threshold)active=link;
+ if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2)active=links[links.length-1];
+ for(const link of links){
+  if(link===active)link.setAttribute('aria-current','location');
+  else link.removeAttribute('aria-current')
+ }
+}
+window.addEventListener('scroll',highlightSection,{passive:true});
+window.addEventListener('resize',highlightSection);
 function renderConfigComparison(){if(!runtimeState)return;let box=$('configcompare');box.replaceChildren();let p=document.createElement('p');p.textContent='编辑草稿：'+(JSON.stringify(core)!==coreSaved?'有未保存修改':'已保存：'+(coreDraftDiffers?'尚未应用':'与正式值一致')+'')+'。下表不回显 Token。';box.append(p);let table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse';let tr=document.createElement('tr');for(let title of ['配置项','正在运行','正式配置（重启生效）','当前编辑草稿']){let th=document.createElement('th');th.textContent=title;tr.append(th)}table.append(tr);let flatten=(v,prefix='',out={})=>{for(let [k,x]of Object.entries(v||{})){if(k==='Schema'||k==='Token')continue;let path=prefix?prefix+'.'+k:k;if(k==='Plugins'){out[path]=(x||[]).map(p=>p.ID+'：'+(p.Enabled?'启用':'停用')+'，优先级 '+p.Priority).join('；')||'无插件'}else if(x&&typeof x==='object')flatten(x,path,out);else out[path]=capacityUnits[k]?formatCapacity(x,capacityUnits[k][0])+' '+capacityUnits[k][1]:typeof x==='boolean'?(x?'是':'否'):String(x)}return out};let columns=[flatten(runtimeState.running_config),flatten(runtimeState.formal_config),flatten(core)];for(let key of Object.keys(columns[0])){let row=document.createElement('tr'),k=key.split('.').pop();for(let text of [(capacityUnits[k]?capacityLabel(k):labels[k]||k),...columns.map(c=>c[key]??'尚未读取')]){let cell=document.createElement('td');cell.textContent=text;cell.style.cssText='border-top:1px solid #dce2eb;padding:8px;overflow-wrap:anywhere';row.append(cell)}table.append(row)}box.append(table)}
 function renderCore(){$('coreform').replaceChildren();controls(core,$('coreform'))}
 function controls(value,container,section=''){for(let [k,v] of Object.entries(value)){
@@ -51,16 +170,63 @@ function controls(value,container,section=''){for(let [k,v] of Object.entries(va
  if(capacityUnits[k]){let [unit,name]=capacityUnits[k];let input=field(container,capacityLabel(k),'text',formatCapacity(v,unit),(x,element)=>{try{value[k]=parseCapacity(x,unit);element.setCustomValidity('');renderConfigComparison()}catch(e){element.setCustomValidity(e.message)}});input.inputMode='decimal';input.title='1 KiB = 1024 字节；1 MiB = 1024 KiB，可输入精确对应整数字节的小数';continue}
  let type=typeof v==='boolean'?'checkbox':typeof v==='number'?'number':k==='Token'?'password':'text';let label=section==='Media'&&k==='Enabled'?'允许插件按需获取媒体':k==='Token'?'NapCat OneBot Token':labels[k]||k;let input=field(container,label,type,v,x=>{value[k]=type==='number'?Number(x):x;renderConfigComparison()});if(k==='Token'){input.placeholder='留空保留';input.autocomplete='new-password';let hint=document.createElement('small');hint.textContent='已配置的 Token 不回显；留空保留当前草稿或正式配置中的值。';hint.style.display='block';container.append(hint)}
 }}
-async function loadCore(){try{let v=await api('/api/core');core=v.config;coreDraftDiffers=v.draft_differs;coreSaved=JSON.stringify(core);base=v.base;coreReview=null;coreRebaseButton.hidden=base===v.current_base;renderCore();renderConfigComparison();if(base!==v.current_base)note('Core 草稿基线已变化，请查看正式配置后核对；编辑内容仍保留')}catch(e){fail(e)}}
-async function writeCoreDraft(){for(let input of $('coreform').querySelectorAll('input'))if(!input.reportValidity())throw Error('请先修正标出的配置项');let saved=JSON.stringify(core);await api('/api/core','POST',{base,config:core});coreSaved=saved;coreDraftDiffers=(await api('/api/core')).draft_differs;renderConfigComparison()}
-async function saveCore(){try{await writeCoreDraft();note('Core 草稿已保存')}catch(e){fail(e)}}
-async function applyCore(){try{await writeCoreDraft();await api('/api/core/apply','POST',{});await loadCore();await loadState();note('正式配置已更新，等待重启生效')}catch(e){fail(e)}}
+async function loadCore(){try{let v=await api('/api/core');core=v.config;coreRevision=v.draft_revision;coreDraftDiffers=v.draft_differs;coreSaved=JSON.stringify(core);base=v.base;coreReview=null;coreRebaseButton.hidden=base===v.current_base;renderCore();renderConfigComparison();if(base!==v.current_base)note('Core 草稿基线已变化，请查看正式配置后核对；编辑内容仍保留')}catch(e){fail(e)}}
+async function writeCoreDraft(){
+ for(let input of $('coreform').querySelectorAll('input'))if(!input.reportValidity())throw Error('请先修正标出的配置项');
+ let saved=JSON.stringify(core);
+ let result=await api('/api/core','POST',{base,draft_revision:coreRevision,config:core});
+ coreRevision=result.draft_revision;coreSaved=saved;coreDraftDiffers=coreRevision!==base;
+ renderConfigComparison();
+ return coreRevision;
+}
+function coreFailure(e){
+ // A concurrent save can replace our candidate between save and apply.
+ if(e.status===409){coreSaved=null;renderConfigComparison()}
+ fail(e);
+}
+async function saveCore(){try{await writeCoreDraft();note('Core 草稿已保存')}catch(e){coreFailure(e)}}
+async function applyCore(){
+ try{
+  let revision=await writeCoreDraft();
+  await api('/api/core/apply','POST',{draft_revision:revision});
+  await loadCore();await loadState();note('正式配置已更新，等待重启生效');
+ }catch(e){coreFailure(e)}
+}
 async function reviewCore(){try{let v=await api('/api/core');coreReview=v.current_base;coreRebaseButton.hidden=base===coreReview;$('corebaseline').textContent='当前正式配置：\n'+JSON.stringify(v.formal,null,2);$('corebaseline').hidden=false;note(base===coreReview?'当前草稿基线一致，无需重新核对':'请与上方草稿核对；确认后可保留草稿并关联当前正式基线')}catch(e){fail(e)}}
-async function rebaseCore(){try{if(!coreReview)throw Error('先查看当前正式配置并核对');await api('/api/core/rebase','POST',{From:base,Current:coreReview});base=coreReview;coreReview=null;coreRebaseButton.hidden=true;note('草稿内容保留，可继续编辑并保存；尚未更新正式配置')}catch(e){fail(e)}}
+async function rebaseCore(){try{if(!coreReview)throw Error('先查看当前正式配置并核对');await api('/api/core/rebase','POST',{From:base,Current:coreReview,draft_revision:coreRevision});base=coreReview;coreReview=null;coreRebaseButton.hidden=true;note('草稿内容保留，可继续编辑并保存；尚未更新正式配置')}catch(e){coreFailure(e)}}
 async function reviewRule(){try{let id=$('plugin').value;let v=await api('/api/rule/formal?id='+encodeURIComponent(id));ruleReview={id,revision:v.revision};ruleRebaseButton.hidden=draft.Base===v.revision;$('rulebaseline').textContent=v.problem?'正式规则不可读取，需要明确修复：\n'+v.problem:'当前正式规则：\n'+v.text;$('rulebaseline').hidden=false;note(draft.Base===v.revision?'当前规则草稿基线一致，无需重新核对':'请与规则草稿核对，确认后继续编辑')}catch(e){ruleReview=null;fail(e)}}
 async function rebaseRule(){try{if(!ruleReview||ruleReview.id!==$('plugin').value)throw Error('先查看所选插件的当前正式规则');await api('/api/rule/rebase','POST',{ID:ruleReview.id,From:draft.Base,Current:ruleReview.revision});draft.Base=ruleReview.revision;ruleReview=null;ruleRebaseButton.hidden=true;note('规则草稿内容保留，可继续编辑并保存；尚未应用')}catch(e){fail(e)}}
-async function loadRule(force=false){if(!force&&!checkRuleDiscard()){$('plugin').value=ruleID;return}try{let id=$('plugin').value;let {CurrentBase,...value}=await api('/api/rule?id='+encodeURIComponent(id));draft=value;ruleID=id;ruleSavedText=draft.Text;ruleSavedForm='';ruleReview=null;$('rulebaseline').hidden=true;ruleRebaseButton.hidden=!CurrentBase||draft.Base===CurrentBase;$('yaml').value=draft.Text;mode='yaml';$('yaml').hidden=false;$('ruleform').hidden=true;form=null}catch(e){$('plugin').value=ruleID;fail(e)}}
-async function toForm(){try{await saveRule(false);form=await api('/api/rule/form?id='+encodeURIComponent(ruleID));ruleSavedForm=JSON.stringify(form);mode='form';$('yaml').hidden=true;$('ruleform').hidden=false;renderRules()}catch(e){fail(e)}}
+function setRuleControls(){
+ let busy=ruleBusy||ruleLoading;
+ $('plugin').disabled=ruleBusy;
+ for(let button of $('rules').querySelectorAll('button'))button.disabled=busy;
+ $('yaml').readOnly=busy;
+ $('ruleform').inert=busy;
+}
+async function loadRule(force=false){
+ let select=$('plugin');
+ if(ruleBusy&&!force){select.value=ruleID;return}
+ let request=++ruleRequest,id=select.value;
+ if(!force&&!checkRuleDiscard()){select.value=ruleID;ruleLoading=false;setRuleControls();return}
+ ruleLoading=true;setRuleControls();
+ try{
+  let {CurrentBase,...value}=await api('/api/rule?id='+encodeURIComponent(id));
+  if(request!==ruleRequest||select.value!==id)return;
+  draft=value;ruleID=id;ruleSavedText=draft.Text;ruleSavedForm='';ruleReview=null;
+  $('rulebaseline').hidden=true;ruleRebaseButton.hidden=!CurrentBase||draft.Base===CurrentBase;
+  $('yaml').value=draft.Text;mode='yaml';$('yaml').hidden=false;$('ruleform').hidden=true;form=null;
+ }catch(e){
+  if(request===ruleRequest){select.value=ruleID;fail(e)}
+ }finally{
+  if(request===ruleRequest){ruleLoading=false;setRuleControls()}
+ }
+}
+async function ruleAction(action){
+ if(ruleBusy||ruleLoading||!draft||!ruleID||$('plugin').value!==ruleID){note('请等所选插件的规则加载完成');return}
+ ruleBusy=true;setRuleControls();
+ try{await action()}catch(e){fail(e)}finally{ruleBusy=false;setRuleControls()}
+}
+async function showRuleForm(){try{await writeRuleDraft(false);let loaded=await api('/api/rule/form?id='+encodeURIComponent(ruleID));if(loaded.ID!==ruleID)throw Error('所选插件与规则不一致');form=loaded;ruleSavedForm=JSON.stringify(form);mode='form';$('yaml').hidden=true;$('ruleform').hidden=false;renderRules()}catch(e){fail(e)}}
 function field(box,label,type,value,change){let line=document.createElement('label');line.textContent=label+' ';let input=document.createElement(type==='select'?'select':'input');if(type!=='select')input.type=type;if(type==='checkbox')input.checked=value;else if(type!=='select')input.value=value;input.onchange=()=>change(type==='checkbox'?input.checked:input.value,input);line.append(input);box.append(line);return input}
 function choice(box,label,value,choices,change){let input=field(box,label,'select','',change);for(let [key,text] of choices){let o=document.createElement('option');o.value=key;o.textContent=text;input.append(o)}input.value=value;return input}
 function ids(text){let values=text.trim()?text.trim().split(/[\s,，]+/):[];if(values.some(x=>!(/^[1-9][0-9]*$/).test(x)))throw Error('QQ／群号必须是正整数，多个号码用空格或逗号分隔');return values}
@@ -73,15 +239,15 @@ function renderRules(){let box=$('ruleform');box.replaceChildren();for(let [i,r]
  for(let [group,blocked] of Object.entries(r.Permissions.Groups)){let line=document.createElement('div');field(line,'允许群 '+group+'，群内用户黑名单','text',(blocked||[]).join(' '),(v,input)=>{try{r.Permissions.Groups[group]=ids(v);input.setCustomValidity('')}catch(e){input.setCustomValidity(e.message);fail(e)}});let del=document.createElement('button');del.textContent='移除该群';del.onclick=()=>{delete r.Permissions.Groups[group];renderRules()};line.append(del);row.append(line)}
  let newGroup=document.createElement('input');newGroup.placeholder='要加入白名单的群号';let addGroup=document.createElement('button');addGroup.textContent='添加允许群';addGroup.onclick=()=>{try{let values=ids(newGroup.value);if(values.length!==1)throw Error('填写一个群号');r.Permissions.Groups[values[0]]=[];renderRules()}catch(e){fail(e)}};row.append(newGroup,addGroup);field(row,'投递后继续检查后续插件','checkbox',r.Continue,v=>r.Continue=v);
  for(let [label,action] of [['上移',()=>{if(i>0)[form.Rules[i-1],form.Rules[i]]=[form.Rules[i],form.Rules[i-1]]}],['下移',()=>{if(i<form.Rules.length-1)[form.Rules[i+1],form.Rules[i]]=[form.Rules[i],form.Rules[i+1]]}],['删除规则',()=>form.Rules.splice(i,1)]]){let b=document.createElement('button');b.textContent=label;b.onclick=()=>{action();renderRules()};row.append(b)}box.append(row)}}
-async function addRule(){if(mode!=='form'){await toForm();if(mode!=='form')return}form.Rules=form.Rules||[];form.Rules.push({All:false,Text:[],At:'any',Media:'any',Types:[],Permissions:{Private:[],Groups:{}},Continue:false});renderRules()}
+async function addRule(){if(mode!=='form'){await showRuleForm();if(mode!=='form')return}form.Rules=form.Rules||[];form.Rules.push({All:false,Text:[],At:'any',Media:'any',Types:[],Permissions:{Private:[],Groups:{}},Continue:false});renderRules()}
 async function toYAML(){try{if(mode==='form'){let v=await api('/api/rule/form','POST',form);$('yaml').value=v.text}mode='yaml';$('yaml').hidden=false;$('ruleform').hidden=true}catch(e){fail(e)}}
-async function saveRule(notify=true){if(!draft)throw Error('先选择插件');let savedForm=JSON.stringify(form),text;if(mode==='form'){for(let input of $('ruleform').querySelectorAll('input'))if(!input.reportValidity())throw Error('请先修正规则表单');let v=await api('/api/rule/form','POST',form);text=v.text}else text=$('yaml').value;await api('/api/rule','POST',{ID:ruleID,Draft:{...draft,Text:text}});draft.Text=text;ruleSavedText=text;ruleSavedForm=savedForm;if(notify)note('规则草稿已保存')}
-async function applyRule(){try{await saveRule(false);let preview=await api('/api/rule/preview','POST',{Base:draft.Base});let message='即将整体校验并提交 '+preview.plugins.length+' 个插件的规则。\n内容有变化的插件：'+(preview.changed.join('、')||'无（将创建新修订）')+'\n不会提交 Core 配置。确认更新吗？';if(!confirm(message)){note('已取消更新，规则草稿仍保留');return}await api('/api/rule/apply','POST',{Base:draft.Base,Review:preview.review});note('全部待更新规则已整体校验并更新');await loadRule(true);await loadState()}catch(e){fail(e)}}
+async function writeRuleDraft(notify=true){if(ruleLoading||!draft||!ruleID||$('plugin').value!==ruleID||mode==='form'&&form?.ID!==ruleID)throw Error('请先加载所选插件的规则');let savedForm=JSON.stringify(form),text;if(mode==='form'){for(let input of $('ruleform').querySelectorAll('input'))if(!input.reportValidity())throw Error('请先修正规则表单');let v=await api('/api/rule/form','POST',form);text=v.text}else text=$('yaml').value;await api('/api/rule','POST',{ID:ruleID,Draft:{...draft,Text:text}});draft.Text=text;ruleSavedText=text;ruleSavedForm=savedForm;if(notify)note('规则草稿已保存')}
+function applyRule(){return ruleAction(submitRules)}
+async function submitRules(){try{await writeRuleDraft(false);let preview=await api('/api/rule/preview','POST',{Base:draft.Base});let message='即将整体校验并提交 '+preview.plugins.length+' 个插件的规则。\n内容有变化的插件：'+(preview.changed.join('、')||'无（将创建新修订）')+'\n不会提交 Core 配置。确认更新吗？';if(!confirm(message)){note('已取消更新，规则草稿仍保留');return}await api('/api/rule/apply','POST',{Base:draft.Base,Review:preview.review});note('全部待更新规则已整体校验并更新');await loadRule(true);await loadState()}catch(e){fail(e)}}
 async function logs(reset=false,pageOffset=offset){let request=++logRequest;$('logprev').disabled=true;$('lognext').disabled=true;try{let target=reset?0:pageOffset;let q=new URLSearchParams({level:$('level').value,plugin:$('logplugin').value,keyword:$('keyword').value,offset:String(target)});if(!reset&&logSnapshot)q.set('snapshot',logSnapshot);let v=await api('/api/logs?'+q);if(request!==logRequest)return;offset=target;logSnapshot=v.snapshot;logMore=v.more;$('logrows').textContent=(v.rows||[]).join('')||'没有符合条件的日志';$('logpage').textContent='第 '+(offset/100+1)+' 页 · 最新在前 · '+(logMore?'还有较旧记录':'已到最旧记录')}catch(e){if(request===logRequest)fail(e)}finally{if(request===logRequest){$('logprev').disabled=offset===0;$('lognext').disabled=!logMore}}}
-window.addEventListener('beforeunload',event=>{if(pluginDocumentsDirty()||pluginSettingsDirty()||ruleDirty()||(coreSaved&&JSON.stringify(core)!==coreSaved)){event.preventDefault();event.returnValue=''}});
+window.addEventListener('beforeunload',event=>{if(pluginDocumentsDirty()||pluginSettingsDirty()||ruleDirty()||(coreSaved!==''&&JSON.stringify(core)!==coreSaved)){event.preventDefault();event.returnValue=''}});
 document.querySelector('button[onclick="applyRule()"]').textContent='整体更新全部待更新规则';
-document.querySelector('button[onclick*="/api/core/apply"]').onclick=applyCore;
-document.querySelector('button[onclick="saveRule()"]').onclick=()=>saveRule().catch(fail);
+function saveRule(){return ruleAction(()=>writeRuleDraft())}
 
 let pluginSettings=null,pluginSettingsID='',pluginSettingsValues=null,pluginSettingsSaved='',pluginSettingsBusy=false,pluginActionStates=Object.create(null),documentCapablePlugins=new Set();
 function pluginSettingsDirty(){return !!pluginSettings&&JSON.stringify(pluginSettingsValues)!==pluginSettingsSaved}

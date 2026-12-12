@@ -186,6 +186,9 @@ func load(root string, write func(string, []byte) error) (*App, error) {
 func (a *App) entries(files map[string]config.RuleFile) []router.Entry {
 	out := []router.Entry{}
 	for _, i := range a.manager.Instances {
+		if !i.Routable() {
+			continue
+		}
 		if f, ok := files[i.Descriptor.ID]; ok {
 			out = append(out, router.Entry{ID: i.Descriptor.ID, Priority: i.Priority, Rules: f.Rules, Deliver: i.Deliver, NeedsQuotedMessage: i.NeedsQuotedMessage})
 		}

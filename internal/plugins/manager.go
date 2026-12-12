@@ -212,10 +212,14 @@ func (m *Manager) Init(ctx context.Context) {
 		}
 	}
 }
+func (i *Instance) Routable() bool {
+	return i.initialized.Load() && !i.failed.Load() && !i.closing.Load()
+}
+
 func (i *Instance) Deliver(msg sdk.Message) sdk.DeliveryResult {
 	i.deliveryMu.Lock()
 	defer i.deliveryMu.Unlock()
-	if !i.initialized.Load() || i.failed.Load() || i.closing.Load() {
+	if !i.Routable() {
 		return sdk.DeliveryResult{Reason: "plugin not eligible"}
 	}
 	return i.plugin.Deliver(msg)

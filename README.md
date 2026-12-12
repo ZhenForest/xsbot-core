@@ -39,6 +39,12 @@ CGO_ENABLED=1 go build -mod=vendor -trimpath -o build/bot-core ./cmd/bot-core
 
 新发现插件默认登记为空 Rule，不开放任何会话。Rule 和业务配置由使用者自行管理。运行配置、认证、证书、日志和插件数据只放在运行目录，不提交到源码仓库。
 
+### 管理页与状态
+
+登录后可在「运行状态」查看 Core、OneBot、正式配置和插件初始化结果。点击「刷新状态」获取新快照。OneBot 已连接只说明 WebSocket 已建立，QQ 是否在线需另行确认。插件已初始化只说明启动回调成功，实际投递仍取决于规则、权限和运行期状态。
+
+编辑 Core 时，保存草稿和更新正式配置都要核对修订。若其他标签页改过草稿，请先保留自己的编辑内容，再刷新核对。更新正式配置后重启 Core 生效。规则仍通过独立的预览和确认流程整体更新。
+
 ## 插件与边界
 
 插件导出 Descriptor 和 New，使用 SDK 的 Init／Deliver／Close 生命周期与 Host 接口。Deliver 应快速接收至自己的有界队列，长任务响应 context 取消。

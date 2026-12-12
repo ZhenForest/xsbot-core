@@ -396,22 +396,25 @@ func (s *Rules) persist(candidate map[string]RuleFile) error {
 		return e
 	}
 	e = s.write(filepath.Join(s.dir, "current.yaml"), data)
-	if e != nil { // If rename may have committed, keep its revision available and report uncertainty.
+	if e != nil && !errors.Is(e, errReplaced) {
 		disk, _ := os.ReadFile(filepath.Join(s.dir, "current.yaml"))
 		var p Pointer
-		if strictYAML(disk, &p) == nil && p.Revision == rev {
-			committed = true
-			s.pointer = pointer
-			s.files = candidate
-			s.invalid = true
+		if strictYAML(disk, &p) != nil || p != pointer {
+			return e
 		}
-		return e
 	}
+	// The visible pointer changed, even if syncing its directory failed.
 	committed = true
 	s.pointer = pointer
 	s.files = candidate
-	s.Problems = map[string]string{}
-	s.invalid = false
+	// Registration can publish a partial set while other files still need repair.
+	for id := range candidate {
+		delete(s.Problems, id)
+	}
+	s.invalid = e != nil
+	if e != nil {
+		return fmt.Errorf("%w: %w", router.ErrRulesCommitted, e)
+	}
 	entries, _ := os.ReadDir(filepath.Dir(path))
 	for _, entry := range entries {
 		if entry.IsDir() && validRevision(entry.Name()) && entry.Name() != rev && entry.Name() != previous {
