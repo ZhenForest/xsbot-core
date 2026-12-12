@@ -82,6 +82,21 @@ func redactConfiguration(c *sdk.Configuration) error {
 			return fmt.Errorf("插件配置字段嵌套过深")
 		}
 		for _, f := range fields {
+			if f.Kind == "panel" {
+				// A panel groups ordinary inputs in one top-level JSON object.
+				item, ok := object[f.Key].(map[string]any)
+				if depth != 0 || !ok {
+					return fmt.Errorf("插件配置分区无效")
+				}
+				for _, child := range f.Fields {
+					if child.Kind == "list" || child.Kind == "panel" {
+						return fmt.Errorf("插件配置分区仅支持普通字段")
+					}
+				}
+				if e := walk(f.Fields, item, depth+1); e != nil {
+					return e
+				}
+			}
 			if f.Kind == "password" {
 				object[f.Key] = ""
 			}

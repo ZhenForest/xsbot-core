@@ -43,7 +43,7 @@ CGO_ENABLED=1 go build -mod=vendor -trimpath -o build/bot-core ./cmd/bot-core
 
 登录后可在「运行状态」查看 Core、OneBot、正式配置和插件初始化结果。点击「刷新状态」获取新快照。OneBot 已连接只说明 WebSocket 已建立，QQ 是否在线需另行确认。插件已初始化只说明启动回调成功，实际投递仍取决于规则、权限和运行期状态。
 
-在「插件管理」中打开配置后，可在基本配置、数值参数、列表和管理操作之间切换。可用分区由插件字段决定。切换分区会保留草稿，保存时一起提交全部配置项。列表超过 5 项且包含短文本字段时支持筛选。管理操作使用已保存的配置。若保存成功后回读失败，请重新打开「配置」。
+在「插件管理」中打开配置后，可在基本配置、数值参数、插件自定义分区、列表和管理操作之间切换。可用分区由插件字段决定。切换分区会保留草稿，保存时一起提交全部配置项。列表超过 5 项且包含短文本字段时支持筛选。管理操作使用已保存的配置。若保存成功后回读失败，请重新打开「配置」。
 
 编辑 Core 时，保存草稿和更新正式配置都要核对修订。若其他标签页改过草稿，请先保留自己的编辑内容，再刷新核对。更新正式配置后重启 Core 生效。规则仍通过独立的预览和确认流程整体更新。
 
@@ -61,6 +61,24 @@ CGO_ENABLED=1 go build -mod=vendor -trimpath -o build/bot-core ./cmd/bot-core
 - 同会话在 Core 投递前保序，跨会话可并行；Core 准入上限为全局 128 条、每会话 16 条、32 个活跃会话及 16 MiB 估算内容预算。超限拒绝新消息。插件仍需管理自己的业务队列。
 - `sdk.Configurable`／`sdk.ConfigurationActions` 提供插件声明的配置表单和管理操作。配置读取／保存期限 180 秒，管理操作期限 660 秒；插件须响应更早的取消和关闭期限。
 - `sdk.DocumentEditable` 独立提供文本／JSON 文档编辑。插件声明选择字段、比较修订并校验、持久化正文；Core 不编辑任意路径，不解析业务 JSON。文档最多 8 MiB，选择参数最多 16 KiB，全局两路请求，操作期限 180 秒。冲突保留编辑草稿，需重新读取核对。
+
+### 为配置表单增加独立分区
+
+在 `Configuration.Fields` 顶层声明 `Kind: "panel"`，将普通字段放入该分区的 `Fields`。分区按声明顺序显示在自动生成的基本配置、数值参数之后，列表之前。
+
+```go
+sdk.ConfigurationField{
+    Key: "history", Label: "历史记录", Kind: "panel",
+    Fields: []sdk.ConfigurationField{
+        {Key: "enabled", Label: "保留记录", Kind: "checkbox"},
+        {Key: "minutes", Label: "保留时间（分钟）", Kind: "number"},
+    },
+}
+```
+
+上例对应的 `Configuration.Values` 字符串为 `{"history":{"enabled":true,"minutes":60}}`。每个分区必须对应一个 JSON 对象。子字段支持 `text`、`password`、`textarea`、`number` 和 `checkbox`，不支持嵌套列表或分区。插件返回表单前须清空密码，Core 也会对分区内的密码字段脱敏。插件负责校验并保存整个配置对象。
+
+使用自定义分区时，请更新 Core 并刷新管理页。未声明分区的插件沿用原布局。
 
 SDK API 仍为 1。升级涉及共享包时，须用同一份公开模块源码及匹配的构建设置重建 Core 与全部原生插件。更新内容见 [CHANGELOG.md](CHANGELOG.md)。
 

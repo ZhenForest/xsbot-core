@@ -308,12 +308,17 @@ function pluginFieldDefault(f){if(f.kind==='checkbox')return false;if(f.kind==='
 function pluginDefaults(fields,values){
  for(const f of fields||[]){
   if(!/^[a-z][a-z0-9_]*$/.test(f.key)||['constructor','prototype','__proto__'].includes(f.key))throw Error('插件配置字段名无效');
+  if(f.kind==='panel'){
+   const item=values[f.key];
+   if(!Object.hasOwn(values,f.key)||!item||typeof item!=='object'||Array.isArray(item))throw Error('插件配置分区无效');
+   pluginDefaults(f.fields,item);continue
+  }
   if(!Object.hasOwn(values,f.key))values[f.key]=pluginFieldDefault(f);
   if(f.kind==='list')for(const row of values[f.key])pluginDefaults(f.fields,row)
  }
  return values
 }
-function pluginFields(fields,values,box){
+function pluginFields(fields,values,box,inPanel=false){
  pluginDefaults(fields,values);
  const grid=pluginNode('div','','plugin-grid');box.append(grid);
  let priorPassword=null;
@@ -324,7 +329,10 @@ function pluginFields(fields,values,box){
   if(f.kind!=='textarea')input.type=['password','number','checkbox','text'].includes(f.kind)?f.kind:'text';
   if(f.kind==='checkbox')input.checked=values[f.key];else input.value=values[f.key];
   if(f.kind==='password'){input.autocomplete='new-password';input.placeholder='留空保留已配置值'}
-  input.oninput=()=>{values[f.key]=f.kind==='checkbox'?input.checked:f.kind==='number'?Number(input.value):input.value};
+  input.oninput=()=>{
+   if(inPanel&&f.kind==='number'&&input.value===''){values[f.key]=null;return}
+   values[f.key]=f.kind==='checkbox'?input.checked:f.kind==='number'?Number(input.value):input.value
+  };
   line.append(input);wrap.append(line);
   if(f.hint)wrap.append(pluginNode('small',f.hint));
   if(priorPassword&&f.kind==='checkbox')priorPassword.append(wrap);
@@ -407,10 +415,11 @@ async function openPluginSettings(id){
 }
 function pluginPanels(){
  const fields=pluginSettings.fields||[],panels=[];
- const simple=fields.filter(f=>f.kind!=='list'),numbers=simple.filter(f=>f.kind==='number');
+ const simple=fields.filter(f=>f.kind!=='list'&&f.kind!=='panel'),numbers=simple.filter(f=>f.kind==='number');
  const separate=numbers.length>=4&&numbers.length<simple.length;
  if(simple.length)panels.push({id:'base',label:'基本配置',fields:separate?simple.filter(f=>f.kind!=='number'):simple});
  if(separate)panels.push({id:'numbers',label:'数值参数',fields:numbers});
+ for(const f of fields)if(f.kind==='panel')panels.push({id:'panel-'+f.key,key:f.key,label:f.label,hint:f.hint,fields:f.fields});
  for(const f of fields)if(f.kind==='list')panels.push({id:'list-'+f.key,label:f.label,fields:[f],count:pluginSettingsValues[f.key]?.length||0});
  if(pluginSettings.actions?.length||documentCapablePlugins.has(pluginSettingsID))panels.push({id:'actions',label:'管理操作'});
  return panels
@@ -430,6 +439,10 @@ function renderPluginSettings(){
   button.onclick=()=>{pluginPanel=panel.id;showPanel()};
   nav.append(button);form.append(body);
   if(panel.id==='actions')pluginActions(body);
+  else if(panel.key){
+   if(panel.hint)body.append(pluginNode('p',panel.hint));
+   pluginFields(panel.fields,pluginSettingsValues[panel.key],body,true)
+  }
   else pluginFields(panel.fields,pluginSettingsValues,body);
   return {panel,button,body}
  });
@@ -477,6 +490,9 @@ function pluginActions(box){
 }
 async function savePluginSettings(){
  if(pluginSettingsBusy||!pluginSettings)return;
+ for(const panel of pluginPanels())if(panel.key){
+  for(const f of panel.fields||[])if(f.kind==='number'&&pluginSettingsValues[panel.key][f.key]===null)throw Error('请填写「'+panel.label+'」中的「'+f.label+'」')
+ }
  pluginSettingsBusy=true;renderPluginSettings();
  try{
   await api('/api/plugin-config','POST',{ID:pluginSettingsID,Revision:pluginSettings.revision,Values:JSON.stringify(pluginSettingsValues)});
