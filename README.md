@@ -62,6 +62,28 @@ CGO_ENABLED=1 go build -mod=vendor -trimpath -o build/bot-core ./cmd/bot-core
 - `sdk.Configurable`／`sdk.ConfigurationActions` 提供插件声明的配置表单和管理操作。配置读取／保存期限 180 秒，管理操作期限 660 秒；插件须响应更早的取消和关闭期限。
 - `sdk.DocumentEditable` 独立提供文本／JSON 文档编辑。插件声明选择字段、比较修订并校验、持久化正文；Core 不编辑任意路径，不解析业务 JSON。文档最多 8 MiB，选择参数最多 16 KiB，全局两路请求，操作期限 180 秒。冲突保留编辑草稿，需重新读取核对。
 
+### 选择控件与列表摘要
+
+可在常规字段中使用 `select`、`multiselect`、`date`、`time`、`datetime`、`date_list`、`time_list`、`switch` 或 `readonly`。列表式日期、时间及多选值保存为逗号分隔的字符串，开关保存为布尔值。列表的前三个字段中有开关时可按状态筛选，行内切换后点击「保存并生效」。
+
+普通字段的 `Fields` 可附加控件选项。下例让用户从两种频率中选择。
+
+```go
+sdk.ConfigurationField{
+    Key: "frequency", Label: "频率", Kind: "select",
+    Fields: []sdk.ConfigurationField{
+        {Kind: "default", Label: "daily"},
+        {Kind: "option", Key: "daily", Label: "每天"},
+        {Kind: "option", Key: "weekly", Label: "每周"},
+    },
+}
+```
+
+- `when` 的 Key 为同行字段名，Label 为逗号分隔的可见条件值。隐藏字段仍会提交，插件应校验和清理无关值。
+- `role` 的 Label 可选 `title`、`subtitle` 和 `wide`，用于短字段标题、只读摘要和通栏显示。请避免展示敏感信息。
+- `range` 的 Key、Label、Hint 对应最小值、最大值和步长。多选可用 `preset` 指定一组逗号分隔的值及按钮文字。
+- `preview` 用于只读输出，Key 为以 `preview_` 开头的管理动作 ID，Label 为按钮文字。预览提交当前行草稿和修订，插件应仅计算结果，避免修改配置或产生外部操作。
+
 ### 为配置表单增加独立分区
 
 在 `Configuration.Fields` 顶层声明 `Kind: "panel"`，将普通字段放入该分区的 `Fields`。分区按声明顺序显示在自动生成的基本配置、数值参数之后，列表之前。

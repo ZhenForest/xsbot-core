@@ -97,6 +97,20 @@ main:has(#panel[hidden]) .page-header{justify-content:center}
 #pluginsettings .plugin-field .plugin-field input{margin-top:2px;width:16px;height:16px}
 .plugin-field :is(input,textarea){font-weight:400;font-size:15px;scroll-margin-block:155px 95px}
 .plugin-field textarea{margin-top:5px;min-height:130px;font-family:inherit}
+.plugin-field.wide{grid-column:1/-1}
+.plugin-field select{display:block;margin:5px 0 0;width:100%;font-weight:400}
+.plugin-field output{display:block;white-space:pre-line;font-size:14px;font-weight:400;color:#425878;margin-top:6px;line-height:1.7}
+.plugin-choice,.plugin-values,.plugin-list-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.plugin-choice button,.plugin-values button,.plugin-list-tools button{margin:0;padding:6px 10px;min-height:34px;font-size:14px}
+.plugin-choice button[aria-pressed=true],.plugin-list-tools button[aria-pressed=true]{background:#eaf1ff;border-color:#8faeea;color:#184ec2}
+.plugin-values>input{flex:1;margin:0!important;min-width:108px}
+.plugin-switch{appearance:none;float:none!important;position:relative;width:37px!important;height:22px!important;border:none;background:#9baabe;padding:0;vertical-align:middle;border-radius:15px;margin:0 8px!important}
+.plugin-switch:checked{background:#2563eb}
+.plugin-switch:before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:white}
+.plugin-switch:checked:before{left:18px}
+.plugin-entry .plugin-subtitle{display:block;color:#52667f;margin:6px 0 0 22px;font-size:13px;font-weight:400}
+.plugin-entry summary:has(.plugin-switch){font-size:16px}
+.plugin-list-tools input[type=search]{flex:1;min-width:160px}
 .plugin-save,.plugin-list-head{justify-content:space-between}
 .plugin-save{position:sticky;bottom:0;z-index:2;background:#fff;border-top:1px solid #dce5f0;padding:12px 0;font-size:14px}
 .plugin-save button,.plugin-list-head button{margin:0}
@@ -304,7 +318,14 @@ const expandedPluginRows=new WeakSet();
 function pluginNode(tag,text='',cls=''){
  const el=document.createElement(tag);el.textContent=text;el.className=cls;return el
 }
-function pluginFieldDefault(f){if(f.kind==='checkbox')return false;if(f.kind==='number')return 0;if(f.kind==='list')return [];return ''}
+function pluginMeta(f,kind){return f.fields?.find(x=>x.kind===kind)}
+function pluginFieldDefault(f){
+ const initial=pluginMeta(f,'default')?.label;
+ if(['checkbox','switch'].includes(f.kind))return initial==='true';
+ if(f.kind==='number')return Number(initial||0);
+ if(f.kind==='list')return [];
+ return initial??''
+}
 function pluginDefaults(fields,values){
  for(const f of fields||[]){
   if(!/^[a-z][a-z0-9_]*$/.test(f.key)||['constructor','prototype','__proto__'].includes(f.key))throw Error('插件配置字段名无效');
@@ -318,20 +339,89 @@ function pluginDefaults(fields,values){
  }
  return values
 }
+function pluginChoices(f,values,wrap){
+ const group=pluginNode('div','','plugin-choice');
+ group.setAttribute('role','group');group.setAttribute('aria-label',f.label);wrap.append(group);
+ const selected=new Set(values[f.key].split(',').filter(Boolean)),buttons=[];
+ for(const opt of f.fields||[]){
+  if(!['option','preset'].includes(opt.kind))continue;
+  const button=pluginNode('button',opt.label);button.type='button';group.append(button);
+  const preset=opt.kind==='preset';
+  if(!preset){buttons.push([button,opt.key]);button.setAttribute('aria-pressed',String(selected.has(opt.key)))}
+  button.onclick=()=>{
+   if(preset){selected.clear();for(const key of opt.key.split(','))selected.add(key)}
+   else if(selected.has(opt.key))selected.delete(opt.key);else selected.add(opt.key);
+   for(const [b,key] of buttons)b.setAttribute('aria-pressed',String(selected.has(key)));
+   values[f.key]=[...selected].join(',');button.dispatchEvent(new Event('input',{bubbles:true}))
+  }
+ }
+}
+function pluginValueList(f,values,wrap){
+ const inputs=pluginNode('div'),add=pluginNode('button',f.kind==='time_list'?'＋ 添加时间':'＋ 添加日期');
+ wrap.append(inputs,add);add.type='button';
+ const sync=()=>{values[f.key]=[...inputs.querySelectorAll('input')].map(el=>el.value).filter(Boolean).join(',')};
+ function insert(value){
+  const row=pluginNode('div','','plugin-values'),control=pluginNode('input'),remove=pluginNode('button','移除');
+  control.type=f.kind==='time_list'?'time':'date';control.value=value;control.setAttribute('aria-label',f.label);
+  control.oninput=sync;remove.type='button';
+  remove.onclick=()=>{row.remove();sync();inputs.dispatchEvent(new Event('input',{bubbles:true}))};
+  row.append(control,remove);inputs.append(row);return control
+ }
+ for(const value of values[f.key].split(','))insert(value);
+ add.onclick=()=>insert('').focus()
+}
 function pluginFields(fields,values,box,inPanel=false){
  pluginDefaults(fields,values);
  const grid=pluginNode('div','','plugin-grid');box.append(grid);
  let priorPassword=null;
+ const rules=[],previews=[];
+ function refresh(){for(const [wrap,condition] of rules)wrap.hidden=!condition.label.split(',').includes(String(values[condition.key]))}
+ grid.addEventListener('input',()=>{refresh();for(const output of previews)output.textContent='设置已修改，请重新预览'});
  for(const f of fields||[]){
   if(f.kind==='list'){pluginList(f,values[f.key],grid);priorPassword=null;continue}
   const wrap=pluginNode('div','','plugin-field'),line=pluginNode('label',f.label+' ');
-  const input=pluginNode(f.kind==='textarea'?'textarea':'input');
-  if(f.kind!=='textarea')input.type=['password','number','checkbox','text'].includes(f.kind)?f.kind:'text';
-  if(f.kind==='checkbox')input.checked=values[f.key];else input.value=values[f.key];
+  const condition=pluginMeta(f,'when'),role=pluginMeta(f,'role')?.label;
+  if(condition)rules.push([wrap,condition]);
+  if(role==='wide'||f.kind==='multiselect')wrap.classList.add('wide');
+  if(['readonly','multiselect','date_list','time_list'].includes(f.kind)){
+   priorPassword=null;wrap.append(pluginNode('strong',f.label));grid.append(wrap);
+   if(f.kind==='readonly'){
+    const output=pluginNode('output',values[f.key]||'—'),preview=pluginMeta(f,'preview');
+    wrap.append(output);
+    if(preview&&preview.key.startsWith('preview_')){
+     previews.push(output);
+     const btn=pluginNode('button',preview.label);btn.type='button';wrap.append(btn);
+     btn.onclick=async()=>{
+      const input=JSON.stringify(values);btn.disabled=true;
+      try{
+       const v=await api('/api/plugin-action','POST',{ID:pluginSettingsID,Revision:pluginSettings.revision,Action:preview.key,Input:input});
+       if(input===JSON.stringify(values)){output.textContent=v.message;output.classList.remove('bad')}
+      }catch(e){output.textContent=pluginError(e);output.classList.add('bad')}
+      finally{btn.disabled=false}
+     }
+    }
+   }else if(f.kind==='multiselect')pluginChoices(f,values,wrap);
+   else pluginValueList(f,values,wrap);
+   if(f.hint)wrap.append(pluginNode('small',f.hint));continue
+  }
+  const input=pluginNode(['textarea','select'].includes(f.kind)?f.kind:'input');
+  if(f.kind==='select'){
+   for(const opt of f.fields||[])if(opt.kind==='option')input.add(new Option(opt.label,opt.key))
+  }else if(f.kind==='switch'){input.type='checkbox';input.className='plugin-switch';input.setAttribute('role','switch')}
+  else if(f.kind!=='textarea')input.type=f.kind==='datetime'?'datetime-local':['password','number','checkbox','text','date','time'].includes(f.kind)?f.kind:'text';
+  const limit=pluginMeta(f,'range'),source=pluginMeta(f,'source');
+  if(limit){input.min=limit.key;input.max=limit.label;input.step=limit.hint||'1'}
+  if(source&&f.kind==='text'){
+   const options=pluginNode('datalist'),[key,label]=source.label.split(',');
+   options.id='opts-'+crypto.randomUUID();input.setAttribute('list',options.id);
+   input.onfocus=()=>{options.replaceChildren();for(const row of pluginSettingsValues[source.key]||[])if(row[key])options.append(new Option(row[label]||row[key],row[key]))};
+   wrap.append(options)
+  }
+  if(input.type==='checkbox')input.checked=values[f.key];else input.value=values[f.key];
   if(f.kind==='password'){input.autocomplete='new-password';input.placeholder='留空保留已配置值'}
   input.oninput=()=>{
    if(inPanel&&f.kind==='number'&&input.value===''){values[f.key]=null;return}
-   values[f.key]=f.kind==='checkbox'?input.checked:f.kind==='number'?Number(input.value):input.value
+   values[f.key]=input.type==='checkbox'?input.checked:f.kind==='number'?Number(input.value):input.value
   };
   line.append(input);wrap.append(line);
   if(f.hint)wrap.append(pluginNode('small',f.hint));
@@ -339,6 +429,7 @@ function pluginFields(fields,values,box,inPanel=false){
   else grid.append(wrap);
   priorPassword=f.kind==='password'?wrap:null
  }
+ refresh()
 }
 function pluginList(f,items,box){
  const list=pluginNode('div','','plugin-list'),head=pluginNode('div','','plugin-list-head');
@@ -346,38 +437,63 @@ function pluginList(f,items,box){
  head.append(pluginNode('strong',f.label+' · '+items.length),add);list.append(head);box.append(list);
  if(f.hint)list.append(pluginNode('p',f.hint));
  // Limit summaries and filtering to short fields. Never preview passwords or long content.
- const rows=[],keys=(f.fields||[]).filter(c=>c.kind==='text').slice(0,2);
- const flag=f.fields?.slice(0,3).find(c=>c.kind==='checkbox');
+ const rows=[],titles=(f.fields||[]).filter(c=>['text','select','time_list'].includes(c.kind)&&pluginMeta(c,'role')?.label==='title');
+ const keys=titles.length?titles:(f.fields||[]).filter(c=>c.kind==='text').slice(0,2);
+ const details=(f.fields||[]).filter(c=>c.kind==='readonly'&&pluginMeta(c,'role')?.label==='subtitle');
+ const flag=f.fields?.slice(0,3).find(c=>['checkbox','switch'].includes(c.kind)),toggle=flag?.kind==='switch';
  const empty=pluginNode('p',items.length?'没有匹配的条目':'暂无'+f.label,'plugin-empty');
  empty.hidden=!!items.length;
- if(items.length>5&&keys.length){
+ let refilter=()=>{};
+ if((items.length>5||toggle&&items.length)&&keys.length){
+  const actions=pluginNode('div','','plugin-list-tools'),filters=[];let filter='';
   const search=pluginNode('input');search.type='search';search.placeholder='查找'+keys.map(k=>k.label).join('、');
   search.setAttribute('aria-label',search.placeholder);
-  search.oninput=()=>{
+  refilter=()=>{
    const term=search.value.trim().toLowerCase();
-   rows.forEach((row,i)=>{row.hidden=!keys.some(k=>String(items[i][k.key]).toLowerCase().includes(term))});
-   empty.hidden=rows.some(row=>!row.hidden)
+   rows.forEach((row,i)=>{row.hidden=!!filter&&String(items[i][flag.key])!==filter||!keys.some(k=>String(items[i][k.key]).toLowerCase().includes(term))});
+   empty.hidden=rows.some(row=>!row.hidden);
+   for(const [button,value,label] of filters){
+    button.setAttribute('aria-pressed',String(filter===value));
+    button.textContent=label+' '+items.filter(item=>!value||String(item[flag.key])===value).length
+   }
   };
-  list.append(search)
+  search.oninput=refilter;
+  if(toggle)for(const [value,label] of [['','全部'],['true','已启用'],['false','已停用']]){
+   const b=pluginNode('button');b.type='button';b.onclick=()=>{filter=value;refilter()};filters.push([b,value,label]);actions.append(b)
+  }
+  actions.append(search);list.append(actions)
  }
  list.append(empty);
  for(const [index,item] of items.entries()){
   const row=pluginNode('details','','plugin-entry'),summary=pluginNode('summary');
   const caption=pluginNode('span'),del=pluginNode('button','移除此项','danger');
-  const indicator=pluginNode('span');
+  const indicator=pluginNode(toggle?'input':'span'),subtitle=pluginNode('span','','plugin-subtitle');
+  if(toggle){
+   indicator.type='checkbox';indicator.className='plugin-switch';indicator.setAttribute('role','switch');indicator.setAttribute('aria-label',flag.label+'第 '+(index+1)+' 项');
+   indicator.onclick=e=>e.stopPropagation();
+   indicator.oninput=()=>{item[flag.key]=indicator.checked;row.querySelector(':scope > .plugin-grid .plugin-switch').checked=indicator.checked}
+  }
   const update=()=>{
-   const names=keys.map(k=>String(item[k.key]||'').trim()).filter(Boolean);
+   const names=keys.map(k=>{
+    const condition=pluginMeta(k,'when');
+    if(condition&&!condition.label.split(',').includes(item[condition.key]))return '';
+    const value=String(item[k.key]||'').trim();
+    return k.fields?.find(x=>x.kind==='option'&&x.key===value)?.label||value
+   }).filter(Boolean);
    const title=names.join(' · ')||'未填写';
    caption.textContent=title.length>64?title.slice(0,64)+'…':title;
-   if(flag){
+   if(toggle)indicator.checked=item[flag.key];
+   else if(flag){
     indicator.textContent=flag.label+(item[flag.key]?'（是）':'（否）');
     indicator.className='plugin-flag '+(item[flag.key]?'good':'muted')
    }
   };
-  update();summary.append(pluginNode('small','第 '+(index+1)+' 项'),caption);if(flag)summary.append(indicator);row.append(summary);
+  update();summary.append(pluginNode('small','第 '+(index+1)+' 项'),caption);if(flag)summary.append(indicator);
+  if(details.length){subtitle.textContent=details.map(k=>String(item[k.key]||'').split('\n')[0]).filter(Boolean).join(' · ');summary.append(subtitle)}
+  row.append(summary);
   row.open=expandedPluginRows.has(item);
   row.ontoggle=()=>{if(row.open)expandedPluginRows.add(item);else expandedPluginRows.delete(item)};
-  row.oninput=update;
+  row.oninput=e=>{update();subtitle.textContent='有未保存的修改';if(toggle&&e.target.classList.contains('plugin-switch'))refilter()};
   pluginFields(f.fields,item,row);
   del.onclick=()=>{
    if(!confirm('从'+f.label+'移除第 '+(index+1)+' 项？保存后生效。'))return;
@@ -386,6 +502,7 @@ function pluginList(f,items,box){
   row.append(del);rows.push(row);list.append(row);
   if(item===newPluginRow){newPluginRow=null;row.open=true;row.className+=' plugin-new'}
  }
+ if(toggle)refilter();
  add.onclick=()=>{
   const item=pluginDefaults(f.fields,{});items.push(item);expandedPluginRows.add(item);
   newPluginRow=item;renderPluginSettings();
