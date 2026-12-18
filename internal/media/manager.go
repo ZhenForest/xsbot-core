@@ -61,6 +61,8 @@ func New(cfg Config) (*Manager, error) {
 	go m.sweeper()
 	return m, nil
 }
+func (m *Manager) ResourceLimit() int64 { return m.cfg.Limit }
+
 func fault(k sdk.ErrorKind, reason string) error {
 	return &sdk.Error{Kind: k, Operation: "media", Reason: reason}
 }

@@ -13,6 +13,7 @@ import (
 	"time"
 	"github.com/ZhenForest/xsbot-core/internal/media"
 	"github.com/ZhenForest/xsbot-core/internal/onebot"
+	"github.com/ZhenForest/xsbot-core/internal/render"
 	run "github.com/ZhenForest/xsbot-core/internal/runtime"
 	"github.com/ZhenForest/xsbot-core/sdk"
 )
@@ -20,6 +21,7 @@ import (
 type Shared struct {
 	Client     *onebot.Client
 	Media      *media.Manager
+	Renderer   *render.Manager
 	Operations *run.Operations
 	Log        func(string, string, string)
 	references cipher.AEAD
@@ -48,7 +50,7 @@ func NewShared(c *onebot.Client, m *media.Manager, ops *run.Operations, log func
 	if e != nil {
 		panic(e)
 	}
-	return &Shared{Client: c, Media: m, Operations: ops, Log: log, references: sealed, quoteSlots: make(chan struct{}, 4)}
+	return &Shared{Client: c, Media: m, Renderer: render.New(), Operations: ops, Log: log, references: sealed, quoteSlots: make(chan struct{}, 4)}
 }
 func (s *Shared) Resources(m sdk.Message) sdk.Message {
 	return s.ResourcesAt(m, s.Client.Generation())
@@ -82,6 +84,7 @@ func (s *Shared) attachResources(m *sdk.Message, generation uint64) {
 }
 func (s *Shared) Closing() {
 	s.Operations.StartClosing()
+	s.Renderer.Stop()
 	s.Media.StartClosing()
 }
 func (h *Host) ConnectionState() sdk.ConnectionState {
@@ -97,9 +100,18 @@ func (h *Host) Log(level, text string) {
 	}
 	h.Shared.Log(level, h.ID, text)
 }
-func (h *Host) begin(ctx context.Context, networkMedia bool) (context.Context, func(), error) {
-	return h.Shared.Operations.Begin(ctx, networkMedia)
+func (h *Host) begin(ctx context.Context, rejectDuringClose bool) (context.Context, func(), error) {
+	return h.Shared.Operations.Begin(ctx, rejectDuringClose)
 }
+func (h *Host) RenderHTML(ctx context.Context, req sdk.RenderRequest) ([]byte, error) {
+	ctx, done, err := h.begin(ctx, true)
+	if err != nil {
+		return nil, err
+	}
+	defer done()
+	return h.Shared.Renderer.Render(ctx, req, h.Shared.Media.ResourceLimit())
+}
+
 func (h *Host) Send(ctx context.Context, target sdk.Target, parts []sdk.OutSegment) (sdk.SendResult, error) {
 	var zero sdk.SendResult
 	ctx, done, e := h.begin(ctx, false)

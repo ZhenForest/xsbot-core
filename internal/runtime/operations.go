@@ -23,10 +23,10 @@ func NewOperations() *Operations {
 	return &Operations{changed: make(chan struct{}), ctx: ctx, cancel: cancel}
 }
 func (o *Operations) signal() { close(o.changed); o.changed = make(chan struct{}) }
-func (o *Operations) Begin(ctx context.Context, media bool) (context.Context, func(), error) {
+func (o *Operations) Begin(ctx context.Context, rejectDuringClose bool) (context.Context, func(), error) {
 	o.mu.Lock()
 	defer o.mu.Unlock()
-	if o.sealed || media && o.closing {
+	if o.sealed || rejectDuringClose && o.closing {
 		return nil, nil, &sdk.Error{Kind: sdk.ShuttingDown, Reason: "operation admission closed"}
 	}
 	o.active++

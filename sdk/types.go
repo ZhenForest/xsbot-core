@@ -292,8 +292,22 @@ type Member struct {
 	Role     Optional[string]
 	Metadata map[string]Scalar
 }
+
+// RenderRequest describes one offline HTML page. Width is in CSS pixels and
+// Scale is its device pixel ratio. Assets are relative paths, e.g. "main.css".
+// The caller keeps all inputs immutable until RenderHTML returns.
+type RenderRequest struct {
+	HTML   string
+	Assets map[string][]byte
+	Width  int
+	Scale  float64
+}
+
 type Host interface {
 	ConnectionState() ConnectionState
+	// RenderHTML returns one PNG. A dynamic page may use window.xsbotReady
+	// to supply a Promise that resolves when the page is ready for capture.
+	RenderHTML(context.Context, RenderRequest) ([]byte, error)
 	Send(context.Context, Target, []OutSegment) (SendResult, error)
 	Recall(context.Context, MessageRef) error
 	GetMessage(context.Context, MessageRef) (Message, error)

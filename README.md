@@ -55,6 +55,14 @@ CGO_ENABLED=1 go build -mod=vendor -trimpath -o build/bot-core ./cmd/bot-core
 
 当前处理好友私聊和普通群聊；发送结果只表示协议端报告成功。超时或断线不保证上游没有执行，Core 不自动补发。SDK 表情方法只使用协议上报名称，名称缺失时保留 ID。
 
+## HTML 转 PNG
+
+插件调用 `host.RenderHTML(ctx, sdk.RenderRequest{HTML: html, Assets: assets, Width: 540, Scale: 2})` 获取一张 PNG 的字节。调用期间输入保持只读。`Assets` 以相对路径为键，例如 `css/main.css`。页面加载本次请求提供的静态资源，不能访问外部网络或本地文件。异步页面可把 `window.xsbotReady` 设为 Promise，完成排版后兑现。模板脚本应由可信插件提供，用户输入按数据处理。
+
+宽度单位为 CSS 像素。最终图片上限为 1080 × 8192 像素，同时受单资源字节上限约束。页面过大时返回错误。浏览器全局串行复用，独立页面上下文，最多排队 8 项，单次执行最长 10 秒，空闲 300 秒退出。
+
+需要此能力时，另行安装 [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) 到 `/opt/chrome-headless-shell/chrome-headless-shell`，保留配套资源，准备中文字体，确保运行用户能启用浏览器沙箱。缺少浏览器时仅渲染调用不可用。本次 SDK 新增 Host 方法，须用相同源码和工具链重建 Core 和原生插件，模拟 Host 也要适配。
+
 ## 可选 SDK 能力
 
 - 实现 `sdk.QuotedMessageConsumer` 并返回 `NeedsQuotedMessage() == true`，可在 Rule 匹配和权限通过后取得当前消息的直接引用正文。最多补取一层，整条消息共享 5 秒期限、全局 4 路查询；失败通过 `QuoteStatus` 表达，原消息仍可投递。引用正文不参与 Rule 匹配，不递归展开或下载媒体。

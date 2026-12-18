@@ -260,6 +260,7 @@ func (a *App) Run(ctx context.Context, ready func() error) int {
 		if e := a.shared.Operations.Finish(closingCtx); e != nil {
 			a.log.Write("WARN", "core", "shutdown deadline: "+e.Error())
 		}
+		a.shared.Renderer.Close()
 		a.shared.Media.Close()
 		cancelEvents()
 		a.shared.Client.Close()
