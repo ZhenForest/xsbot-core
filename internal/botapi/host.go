@@ -167,7 +167,7 @@ func (h *Host) Send(ctx context.Context, target sdk.Target, parts []sdk.OutSegme
 		}
 		handle, e := h.Shared.Media.Acquire(ctx, key, open, network)
 		if e != nil {
-			return zero, e
+			return zero, onebot.BeforeWriteError("Send", e)
 		}
 		handles = append(handles, handle)
 		path, e := handle.Path()
@@ -187,7 +187,11 @@ func (h *Host) Send(ctx context.Context, target sdk.Target, parts []sdk.OutSegme
 			prepared[i].Image = &sdk.ImageSource{Path: path}
 		}
 	}
-	time.Sleep(time.Second)
+	select {
+	case <-ctx.Done():
+		return zero, onebot.BeforeWriteError("Send", ctx.Err())
+	case <-time.After(time.Second):
+	}
 	for _, handle := range handles {
 		if _, e = handle.Path(); e != nil {
 			return zero, e

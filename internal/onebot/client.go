@@ -125,7 +125,7 @@ func (c *Client) callAt(ctx context.Context, action string, payload any, generat
 	ctx, cancel := context.WithTimeout(ctx, c.cfg.APITimeout)
 	defer cancel()
 	if ctx.Err() != nil {
-		return nil, requestError(action, ctx, ctx.Err())
+		return nil, BeforeWriteError(action, ctx.Err())
 	}
 	echo := strconv.FormatUint(c.sequence.Add(1), 10)
 	body, err := json.Marshal(struct {
@@ -150,6 +150,9 @@ func (c *Client) callAt(ctx context.Context, action string, payload any, generat
 	s.pending[echo] = ch
 	c.mu.Unlock()
 	defer func() { c.mu.Lock(); delete(s.pending, echo); c.mu.Unlock() }()
+	if err := ctx.Err(); err != nil {
+		return nil, BeforeWriteError(action, err)
+	}
 	if err = s.conn.Write(ctx, websocket.MessageText, body); err != nil {
 		c.detach(s)
 		return nil, requestError(action, ctx, err)
@@ -206,6 +209,19 @@ func decodeResponse(action string, v *strictjson.Value) (*strictjson.Value, erro
 	}
 	return f["data"], nil
 }
+
+// BeforeWriteError preserves context errors from preparation. After Write
+// starts, a timeout no longer proves the request was not submitted.
+func BeforeWriteError(op string, err error) error {
+	kind := sdk.Canceled
+	if errors.Is(err, context.DeadlineExceeded) {
+		kind = sdk.Timeout
+	} else if !errors.Is(err, context.Canceled) {
+		return err
+	}
+	return &sdk.Error{Kind: kind, Operation: op, Reason: "request not submitted", Cause: err, NotSubmitted: true}
+}
+
 func requestError(op string, ctx context.Context, err error) error {
 	k := sdk.NetworkFailure
 	if ctx.Err() == context.DeadlineExceeded {

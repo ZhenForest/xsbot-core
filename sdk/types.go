@@ -269,6 +269,9 @@ type Error struct {
 	Reason    string
 	Code      int64
 	Cause     error
+	// NotSubmitted is true only when Core can rule out a protocol write.
+	// A false value does not establish whether the operation was executed.
+	NotSubmitted bool
 }
 
 func (e *Error) Error() string            { return fmt.Sprintf("%s: %s: %s", e.Kind, e.Operation, e.Reason) }

@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+- 发送前的等待响应取消和超时。新增 `sdk.Error.NotSubmitted` 区分明确未提交与结果不确定。SDK API 仍为 1，需同步重建 Core 与全部原生插件。
+
 - 支持通过 `Host.Send` 单独发送文件，增加 `sdk.FileSource` 和 `sdk.ValidFileName`。沿用 SDK API 1，需要配套重建 Core 与全部原生插件。
 
 ## 2026-12-18
