@@ -55,6 +55,10 @@ CGO_ENABLED=1 go build -mod=vendor -trimpath -o build/bot-core ./cmd/bot-core
 
 当前处理好友私聊和普通群聊；发送结果只表示协议端报告成功。超时或断线不保证上游没有执行，Core 不自动补发。SDK 表情方法只使用协议上报名称，名称缺失时保留 ID。
 
+## 发送文件
+
+调用 `Host.Send` 时，文件必须独占一条消息。使用 `sdk.File` 段并填写 `sdk.FileSource`，用 `sdk.ValidFileName` 校验展示名。文件内容从 `URL`、`Path`、`Bytes` 中选一种，空文件不可发送。图文和多个文件需分次发送，逐次检查发送结果。SDK API 仍为 1，升级时请使用相同的源码和构建参数重建 Core 与所有原生插件。
+
 ## HTML 转 PNG
 
 插件调用 `host.RenderHTML(ctx, sdk.RenderRequest{HTML: html, Assets: assets, Width: 540, Scale: 2})` 获取一张 PNG 的字节。调用期间输入保持只读。`Assets` 以相对路径为键，例如 `css/main.css`。页面加载本次请求提供的静态资源，不能访问外部网络或本地文件。异步页面可把 `window.xsbotReady` 设为 Promise，完成排版后兑现。模板脚本应由可信插件提供，用户输入按数据处理。

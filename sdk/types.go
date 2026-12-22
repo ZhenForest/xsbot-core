@@ -6,7 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
 )
 
 const APIVersion = 1
@@ -194,12 +197,37 @@ type ImageSource struct {
 	Path  string
 	Bytes []byte
 }
+
+// FileSource supplies a display name and exactly one of URL, Path or Bytes.
+// A non-empty file must be the only segment in a Send call.
+type FileSource struct {
+	Name  string
+	URL   string
+	Path  string
+	Bytes []byte
+}
+
+// ValidFileName checks an outgoing file's display name without opening its source.
+func ValidFileName(name string) bool {
+	if name == "" || name == "." || name == ".." || strings.TrimSpace(name) != name ||
+		!utf8.ValidString(name) || strings.ContainsAny(name, "/\\:") {
+		return false
+	}
+	for _, r := range name {
+		if unicode.IsControl(r) || unicode.Is(unicode.Bidi_Control, r) {
+			return false
+		}
+	}
+	return true
+}
+
 type OutSegment struct {
 	Kind   SegmentKind
 	Text   string
 	UserID int64
 	Ref    *MessageRef
 	Image  *ImageSource
+	File   *FileSource
 }
 type SendResult struct {
 	Ref         MessageRef

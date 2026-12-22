@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"os"
 	"time"
 	"github.com/ZhenForest/xsbot-core/internal/media"
 	"github.com/ZhenForest/xsbot-core/internal/onebot"
@@ -119,47 +120,8 @@ func (h *Host) Send(ctx context.Context, target sdk.Target, parts []sdk.OutSegme
 		return zero, e
 	}
 	defer done()
-	if e = target.Validate(); e != nil {
+	if e = onebot.ValidateMessage(target, parts); e != nil {
 		return zero, e
-	}
-	if len(parts) == 0 {
-		return zero, &sdk.Error{Kind: sdk.Invalid, Reason: "empty message"}
-	}
-	// Validate all segments before any source preparation or side effect.
-	for _, s := range parts {
-		switch s.Kind {
-		case sdk.Text:
-		case sdk.Mention, sdk.MentionAll:
-			if target.Scene != sdk.Group {
-				return zero, &sdk.Error{Kind: sdk.Unsupported, Reason: "At only supported in groups"}
-			}
-			if s.Kind == sdk.Mention && s.UserID <= 0 {
-				return zero, &sdk.Error{Kind: sdk.Invalid, Reason: "invalid At target"}
-			}
-		case sdk.Reply:
-			if s.Ref == nil || s.Ref.ID == 0 || s.Ref.Target != target {
-				return zero, &sdk.Error{Kind: sdk.Invalid, Reason: "invalid reply locator"}
-			}
-		case sdk.Image:
-			if s.Image == nil {
-				return zero, &sdk.Error{Kind: sdk.Invalid, Reason: "missing image source"}
-			}
-			n := 0
-			if s.Image.URL != "" {
-				n++
-			}
-			if s.Image.Path != "" {
-				n++
-			}
-			if s.Image.Bytes != nil {
-				n++
-			}
-			if n != 1 {
-				return zero, &sdk.Error{Kind: sdk.Invalid, Reason: "exactly one image source required"}
-			}
-		default:
-			return zero, &sdk.Error{Kind: sdk.Unsupported, Reason: "unplanned outgoing segment"}
-		}
 	}
 	prepared := append([]sdk.OutSegment(nil), parts...)
 	var handles []sdk.MediaHandle
@@ -169,28 +131,38 @@ func (h *Host) Send(ctx context.Context, target sdk.Target, parts []sdk.OutSegme
 		}
 	}()
 	for i, s := range parts {
-		if s.Kind != sdk.Image {
+		var url, sourcePath string
+		var data []byte
+		switch s.Kind {
+		case sdk.Image:
+			url, sourcePath, data = s.Image.URL, s.Image.Path, s.Image.Bytes
+		case sdk.File:
+			url, sourcePath, data = s.File.URL, s.File.Path, s.File.Bytes
+		default:
 			continue
 		}
 		var key string
 		var open media.Open
-		network := s.Image.URL != ""
+		network := url != ""
 		if network {
 			if e = h.Shared.Operations.CheckNetworkMedia(); e != nil {
 				return zero, e
 			}
-			key, e = media.URLKey(s.Image.URL)
+			key, e = media.URLKey(url)
 			if e != nil {
 				return zero, e
 			}
-			open = media.HTTPOpen(s.Image.URL)
+			open = media.HTTPOpen(url)
 		} else {
 			key = "local:" + media.RandomKey()
-			if s.Image.Path != "" {
-				open = media.LocalOpen(s.Image.Path)
+			if sourcePath != "" {
+				open = media.LocalOpen(sourcePath)
 			} else {
-				copy := append([]byte(nil), s.Image.Bytes...)
-				open = func(context.Context) (io.ReadCloser, error) { return io.NopCloser(bytes.NewReader(copy)), nil }
+				if int64(len(data)) > h.Shared.Media.ResourceLimit() {
+					return zero, &sdk.Error{Kind: sdk.TooLarge, Reason: "actual bytes exceed limit"}
+				}
+				content := bytes.Clone(data)
+				open = func(context.Context) (io.ReadCloser, error) { return io.NopCloser(bytes.NewReader(content)), nil }
 			}
 		}
 		handle, e := h.Shared.Media.Acquire(ctx, key, open, network)
@@ -202,7 +174,18 @@ func (h *Host) Send(ctx context.Context, target sdk.Target, parts []sdk.OutSegme
 		if e != nil {
 			return zero, e
 		}
-		prepared[i].Image = &sdk.ImageSource{Path: path}
+		if s.Kind == sdk.File {
+			info, err := os.Stat(path)
+			if err != nil {
+				return zero, err
+			}
+			if info.Size() == 0 {
+				return zero, &sdk.Error{Kind: sdk.Invalid, Reason: "empty file"}
+			}
+			prepared[i].File = &sdk.FileSource{Name: s.File.Name, Path: path}
+		} else {
+			prepared[i].Image = &sdk.ImageSource{Path: path}
+		}
 	}
 	time.Sleep(time.Second)
 	for _, handle := range handles {

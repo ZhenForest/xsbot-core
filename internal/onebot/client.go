@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/coder/websocket"
 	"net/url"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -215,14 +216,75 @@ func requestError(op string, ctx context.Context, err error) error {
 	return &sdk.Error{Kind: k, Operation: op, Reason: "request failed; execution may have occurred", Cause: err}
 }
 
-// SendPrepared accepts only Core-prepared local images. Public image preparation lives in botapi.
-func (c *Client) SendPrepared(ctx context.Context, target sdk.Target, parts []sdk.OutSegment) (sdk.SendResult, error) {
-	var result sdk.SendResult
+// ValidateMessage checks the entire message before Host prepares any media
+// and again at the transport boundary. It performs no I/O.
+func ValidateMessage(target sdk.Target, parts []sdk.OutSegment) error {
 	if err := target.Validate(); err != nil {
-		return result, err
+		return err
 	}
 	if len(parts) == 0 {
-		return result, &sdk.Error{Kind: sdk.Invalid, Reason: "empty message"}
+		return &sdk.Error{Kind: sdk.Invalid, Reason: "empty message"}
+	}
+	for _, s := range parts {
+		if s.Kind != sdk.File && s.File != nil {
+			return &sdk.Error{Kind: sdk.Invalid, Reason: "unexpected file source"}
+		}
+		switch s.Kind {
+		case sdk.Text:
+		case sdk.Mention, sdk.MentionAll:
+			if target.Scene != sdk.Group {
+				return &sdk.Error{Kind: sdk.Unsupported, Reason: "At only supported in groups"}
+			}
+			if s.Kind == sdk.Mention && s.UserID <= 0 {
+				return &sdk.Error{Kind: sdk.Invalid, Reason: "invalid At target"}
+			}
+		case sdk.Reply:
+			if s.Ref == nil || s.Ref.ID == 0 || s.Ref.Target != target {
+				return &sdk.Error{Kind: sdk.Invalid, Reason: "invalid reply locator"}
+			}
+		case sdk.Image:
+			if s.Image == nil || !oneSource(s.Image.URL, s.Image.Path, s.Image.Bytes) {
+				return &sdk.Error{Kind: sdk.Invalid, Reason: "exactly one image source required"}
+			}
+		case sdk.File:
+			if len(parts) != 1 {
+				return &sdk.Error{Kind: sdk.Unsupported, Reason: "file must be sent alone"}
+			}
+			if s.Text != "" || s.UserID != 0 || s.Ref != nil || s.Image != nil {
+				return &sdk.Error{Kind: sdk.Invalid, Reason: "unexpected fields on file segment"}
+			}
+			f := s.File
+			if f == nil || !oneSource(f.URL, f.Path, f.Bytes) {
+				return &sdk.Error{Kind: sdk.Invalid, Reason: "exactly one file source required"}
+			}
+			if !sdk.ValidFileName(f.Name) {
+				return &sdk.Error{Kind: sdk.Invalid, Reason: "invalid file name"}
+			}
+			if f.Bytes != nil && len(f.Bytes) == 0 {
+				return &sdk.Error{Kind: sdk.Invalid, Reason: "empty file"}
+			}
+		default:
+			return &sdk.Error{Kind: sdk.Unsupported, Reason: "outgoing segment not supported"}
+		}
+	}
+	return nil
+}
+
+func oneSource(url, path string, data []byte) bool {
+	if data != nil {
+		return url == "" && path == ""
+	}
+	if url != "" {
+		return path == ""
+	}
+	return path != ""
+}
+
+// SendPrepared accepts only Core-prepared local media.
+func (c *Client) SendPrepared(ctx context.Context, target sdk.Target, parts []sdk.OutSegment) (sdk.SendResult, error) {
+	var result sdk.SendResult
+	if err := ValidateMessage(target, parts); err != nil {
+		return result, err
 	}
 	segments := make([]map[string]any, 0, len(parts))
 	for _, s := range parts {
@@ -232,30 +294,24 @@ func (c *Client) SendPrepared(ctx context.Context, target sdk.Target, parts []sd
 		case sdk.Text:
 			data = map[string]string{"text": s.Text}
 		case sdk.Mention, sdk.MentionAll:
-			if target.Scene != sdk.Group {
-				return result, &sdk.Error{Kind: sdk.Unsupported, Reason: "At is supported only in groups"}
-			}
 			q := "all"
 			if s.Kind == sdk.Mention {
-				if s.UserID <= 0 {
-					return result, &sdk.Error{Kind: sdk.Invalid, Reason: "invalid At target"}
-				}
 				q = fmt.Sprint(s.UserID)
 			}
 			kind = "at"
 			data = map[string]string{"qq": q}
 		case sdk.Reply:
-			if s.Ref == nil || s.Ref.ID == 0 || s.Ref.Target != target {
-				return result, &sdk.Error{Kind: sdk.Invalid, Reason: "reply must reference the same conversation"}
-			}
 			data = map[string]string{"id": fmt.Sprint(s.Ref.ID)}
 		case sdk.Image:
-			if s.Image == nil || s.Image.Path == "" || s.Image.URL != "" || len(s.Image.Bytes) > 0 {
+			if s.Image.Path == "" {
 				return result, &sdk.Error{Kind: sdk.Invalid, Reason: "image not prepared"}
 			}
 			data = map[string]string{"file": s.Image.Path}
-		default:
-			return result, &sdk.Error{Kind: sdk.Unsupported, Reason: "outgoing segment not supported"}
+		case sdk.File:
+			if !filepath.IsAbs(s.File.Path) {
+				return result, &sdk.Error{Kind: sdk.Invalid, Reason: "file not prepared"}
+			}
+			data = map[string]string{"file": s.File.Path, "name": s.File.Name}
 		}
 		segments = append(segments, map[string]any{"type": kind, "data": data})
 	}

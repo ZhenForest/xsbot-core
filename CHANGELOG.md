@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-22
+
+- 支持通过 `Host.Send` 单独发送文件，增加 `sdk.FileSource` 和 `sdk.ValidFileName`。沿用 SDK API 1，需要配套重建 Core 与全部原生插件。
+
 ## 2026-12-18
 
 - 新增 `Host.RenderHTML`，按需调用本地 Chrome Headless Shell 将插件模板及静态资源渲染为单张 PNG。沿用 SDK API 1，需要配套重建 Core 与全部原生插件。
