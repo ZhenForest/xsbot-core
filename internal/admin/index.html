@@ -1,24 +1,24 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机器人管理</title>
 <style>
 :root{font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;color:#243449;background:#f3f6fa;accent-color:#2563eb}
-*{box-sizing:border-box}[hidden],.hidden{display:none!important}body{margin:0}main{max-width:1120px;margin:0 auto;padding:36px 28px 64px}
-.page-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}.brand{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:14px;background:#2563eb;color:white;font-weight:750;letter-spacing:-2px;font-size:22px}.eyebrow{font-size:12px;color:#52667f;letter-spacing:.12em}h1{margin:0;font-size:26px;letter-spacing:-.03em}h2{margin:0 0 12px;font-size:20px}h3{font-size:17px;margin:24px 0 12px}p{margin:10px 0 18px}section{background:#fff;padding:26px;border:1px solid #e0e7f0;border-radius:16px;margin:20px 0;box-shadow:0 3px 12px #1c365207;scroll-margin-top:90px}
-.section-nav{position:sticky;top:12px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;padding:8px;border:1px solid #dce5f0;border-radius:12px;background:#fffffffa;box-shadow:0 4px 16px #1c36520a}.section-nav a{padding:7px 12px;text-decoration:none;border-radius:7px;color:#52667f;font-size:14px;font-weight:600}.section-nav a:hover,.section-nav a:focus-visible{background:#eff5ff;color:#1d4ed8}
+*{box-sizing:border-box}[hidden],.hidden{display:none!important}body{margin:0}main{max-width:1120px;margin:0 auto;padding:24px 28px 48px}
+.page-header{display:flex;align-items:center;gap:16px;margin-bottom:18px}.brand{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:14px;background:#2563eb;color:white;font-weight:750;letter-spacing:-2px;font-size:22px}.eyebrow{font-size:12px;color:#52667f;letter-spacing:.12em}h1{margin:0;font-size:26px;letter-spacing:-.03em}h2{margin:0 0 12px;font-size:20px}h3{font-size:17px;margin:24px 0 12px}p{margin:10px 0 18px}section{background:#fff;padding:26px;border:1px solid #e0e7f0;border-radius:12px;margin:16px 0}
+.section-nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fff;border:1px solid #dce5f0;border-radius:10px;padding:0 8px}
+.section-nav a{display:flex;justify-content:center;align-items:center;gap:8px;position:relative;padding:14px 4px;text-decoration:none;color:#52667f;font-size:14px;font-weight:600}
+.section-nav a:hover,.section-nav a:focus-visible,.section-nav a[aria-current]{color:#1d4ed8;background:#f3f7ff}
+.section-nav a[aria-current]:after{content:"";position:absolute;inset:auto 12% -1px;height:3px;background:#2563eb}
+.section-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 label{display:block;margin:14px 0;font-weight:500}input,select,textarea,button{font:inherit;padding:9px 12px;border:1px solid #bdcadb;border-radius:8px}input,select,textarea{color:inherit;background:#fff;min-width:0;max-width:100%}input:not([type=checkbox]),select{margin-left:6px}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;cursor:pointer}textarea{display:block;width:100%;min-height:180px;resize:vertical;font:14px/1.65 ui-monospace,Consolas,monospace}input:hover,select:hover,textarea:hover{border-color:#899eb8}:focus-visible{outline:3px solid #93b9ff;outline-offset:3px}input:focus,select:focus,textarea:focus{border-color:#2563eb}input:not(#login input):invalid,textarea:invalid,#login input:user-invalid{border-color:#b42318}
 button{cursor:pointer;background:#f6f8fc;color:#324963;margin:6px 6px 6px 0;font-weight:550;min-height:42px}button:hover:not(:disabled){background:#eaf0fa;border-color:#93a9c5}button:disabled{cursor:not-allowed;opacity:.5}button.primary{background:#2563eb;border-color:#2563eb;color:#fff}button.primary:hover:not(:disabled){background:#1d4ed8;border-color:#1d4ed8}button.danger{color:#b42318;background:#fff6f5;border-color:#efcdc8}a{color:#1d4ed8;text-underline-offset:3px}section>a{display:inline-block;margin:8px}
-fieldset{min-width:0;border:1px solid #dce5f0;border-radius:10px;margin:18px 0;padding:16px 20px}legend{padding:0 8px;font-weight:650;color:#415975}fieldset fieldset{background:#fafcff}small{color:#60738b;font-size:13px}.row{border-left:3px solid #b6cdf2;border-radius:0 8px 8px 0;background:#f8faff;margin:14px 0;padding:14px 16px}.row strong{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 ui-monospace,Consolas,monospace}#notice{position:sticky;top:12px;z-index:6;color:#9b3028;background:#fff6ed;border:1px solid #f1d8bd;border-radius:10px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere}#notice:empty{display:none}body:has(#notice:not(:empty)) .section-nav{position:static}details{margin-top:18px}summary{cursor:pointer;color:#415975;font-weight:550}table{font-size:13px;margin-top:14px}th{text-align:left;background:#eef3fa;padding:10px;min-width:140px}#configcompare{margin-top:12px}#yaml{margin:18px 0;min-height:340px;tab-size:2}#logrows{background:#172638;color:#dbe8fa;padding:18px 20px;border-radius:10px;min-height:120px;max-height:560px;overflow:auto}#logpage{color:#60738b;font-size:13px}#login{max-width:440px}#login input{display:block;width:100%;margin:6px 0 0}#login button{width:100%;margin-top:16px}#pluginsettings:empty{display:none}#pluginsettings{border-top:1px solid #e0e7f0;margin-top:20px}.page-footer{text-align:center;color:#728298;font-size:12px;margin-top:32px}
-@media(max-width:640px){main{padding:22px 14px 40px}.page-header{gap:12px;margin-bottom:20px}h1{font-size:23px}section{padding:20px 16px;border-radius:12px}fieldset{padding:12px;margin:16px 0}.row{padding:12px}.section-nav{gap:2px;top:6px}.section-nav a{padding:6px 9px;font-size:13px}input:not([type=checkbox]),select{display:block;width:100%;margin:6px 0 0}button{max-width:100%;white-space:normal}th{min-width:120px}#notice{top:6px}section{scroll-margin-top:120px}}
+fieldset{min-width:0;border:1px solid #dce5f0;border-radius:10px;margin:18px 0;padding:16px 20px}legend{padding:0 8px;font-weight:650;color:#415975}fieldset fieldset{background:#fafcff}small{color:#60738b;font-size:13px}.row{border-left:3px solid #b6cdf2;border-radius:0 8px 8px 0;background:#f8faff;margin:14px 0;padding:14px 16px}.row strong{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 ui-monospace,Consolas,monospace}#notice{position:sticky;top:12px;z-index:6;color:#9b3028;background:#fff6ed;border:1px solid #f1d8bd;border-radius:10px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere}#notice:empty{display:none}body:has(#notice:not(:empty)) .section-nav{position:static}#notice button{float:right;margin:0 0 0 12px;padding:0 6px;min-height:24px;background:none;border:none;color:inherit}details{margin-top:18px}summary{cursor:pointer;color:#415975;font-weight:550}table{font-size:13px;margin-top:14px}th{text-align:left;background:#eef3fa;padding:10px;min-width:140px}#configcompare{margin-top:12px}#yaml{margin:18px 0;min-height:340px;tab-size:2}#logrows{background:#172638;color:#dbe8fa;padding:18px 20px;border-radius:10px;min-height:120px;max-height:560px;overflow:auto}#logpage{color:#60738b;font-size:13px}#login{max-width:440px}#login input{display:block;width:100%;margin:6px 0 0}#login button{width:100%;margin-top:16px}.page-footer{text-align:center;color:#728298;font-size:12px;margin-top:32px}
+@media(max-width:640px){main{padding:22px 14px 40px}.page-header{gap:12px;margin-bottom:20px}h1{font-size:23px}section{padding:20px 16px;border-radius:12px}fieldset{padding:12px;margin:16px 0}.row{padding:12px}input:not([type=checkbox]),select{display:block;width:100%;margin:6px 0 0}button{max-width:100%;white-space:normal}th{min-width:120px}#notice{top:6px}}
 /* Overview and form layout */
 body{font-family:system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif}
-.brand{background:linear-gradient(140deg,#3976fa,#2151cf);box-shadow:0 4px 10px #2151cf24}
 .page-header h1{line-height:1.35}.eyebrow{font-weight:650;color:#45628c}
 #signout{margin-left:auto;background:white;flex:none;white-space:nowrap}
 main:has(#panel[hidden]){max-width:496px;padding-top:clamp(32px,12vh,144px)}
 main:has(#panel[hidden]) .page-header{justify-content:center}
 #login{margin:26px auto}#login p{margin-top:0}
-.section-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center}
-.section-nav a{padding:8px 4px}
-.section-nav a[aria-current]{color:#1d4ed8;background:#eaf1ff}
 #notice{max-height:30vh;overflow:auto}
 #notice.info{color:#204988;background:#eef5ff;border-color:#cadcf6}
 .section-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
@@ -38,9 +38,9 @@ main:has(#panel[hidden]) .page-header{justify-content:center}
 .plugin-line strong,.problem,#revision,legend,section p{overflow-wrap:anywhere}
 #revision{display:block;margin-top:14px}#revision code{font-family:Consolas,monospace}
 #overview details{margin-top:12px;font-size:14px}
-#pluginmanagement .row,#coreform .row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-#pluginmanagement strong,#coreform .row strong{margin-right:auto}
-#pluginmanagement button,#coreform .row label{margin:0}
+#coreform .row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#coreform .row strong{margin-right:auto}
+#coreform .row label{margin:0}
 #coreform .row p{flex-basis:100%;margin:0}
 #coreform .row input:not([type=checkbox]){width:105px}
 #coreform>fieldset,.filters,.account-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
@@ -55,11 +55,12 @@ main:has(#panel[hidden]) .page-header{justify-content:center}
 #logs>p,#coreconfig>p,#plugins>p,#account>p{color:#52667f;font-size:14px}
 @media(max-width:760px){
  .section-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px}
- section{scroll-margin-top:118px}
+ .section-nav a{padding:8px 2px;gap:5px}
+ .section-nav a[aria-current]:after{height:2px}
  .section-head a{order:1;flex-basis:100%}
  .metric{padding:0 12px}
  #coreform>fieldset,.filters,.account-fields{grid-template-columns:minmax(0,1fr)}
- #coreform .row strong,#pluginmanagement strong,#coreform .row label{flex-basis:100%}
+ #coreform .row strong,#coreform .row label{flex-basis:100%}
  #coreform .row input:not([type=checkbox]){width:100%}
 }
 @media(max-width:560px){
@@ -69,7 +70,7 @@ main:has(#panel[hidden]) .page-header{justify-content:center}
  .eyebrow{font-size:10px;letter-spacing:.05em}
  #signout{padding:7px 10px;font-size:13px}
  #revision code{font-size:12px}
- .section-nav a{font-size:13px;white-space:nowrap}
+ .section-nav a{font-size:13px;white-space:nowrap}.section-nav svg{display:none}
  #summary{grid-template-columns:1fr;padding:4px 14px}
  .metric{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0}
  .metric+.metric{border-left:0;border-top:1px solid #dae4f2}
@@ -81,41 +82,78 @@ main:has(#panel[hidden]) .page-header{justify-content:center}
 }
 @media(max-width:360px){main:has(#login[hidden]) .eyebrow span{display:none}.section-nav a{font-size:12px}}
 /* Plugin configuration */
-#pluginsettings{overflow-wrap:anywhere}
-.plugin-nav,.plugin-save,.plugin-list-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.plugin-nav{border-bottom:1px solid #dae4f2;padding-bottom:10px;gap:4px}
-.plugin-nav button{border:0;background:transparent;color:#52667f;margin:0;padding:7px 12px;font-size:14px}
+#plugins{overflow-wrap:anywhere}
+#plugins[aria-busy=true]{opacity:.7}
+.plugin-hint{font-size:14px;color:#52667f;margin:18px 0 0}
+.plugin-item{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(190px,1fr);gap:14px;align-items:center;padding:14px 12px;border-bottom:1px solid #e4eaf2;font-size:14px}
+.plugin-item:hover{background:#f8faff}
+.plugin-item small{display:block;margin-top:2px}
+.plugin-item .signal{font-weight:500}
+.plugin-item>div:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.plugin-item button{margin:0;padding:5px 14px;min-height:36px;font-size:14px}
+.plugin-item button:first-child{background:#edf4ff;color:#184ec2;border-color:#cedffd}
+.plugin-item button:hover:not(:disabled){border-color:#93b9ff;background:#e2edff}
+#editor>.section-head{padding-bottom:16px;border-bottom:1px solid #dce5f0}
+#editor>.section-head button:first-child{border:0;background:none;color:#1d4ed8;padding-left:0}
+#editortitle{font-size:18px}
+.plugin-picker{display:none}
+.plugin-layout{display:grid;grid-template-columns:174px minmax(0,1fr);gap:26px;align-items:start}
+.plugin-nav{display:grid;gap:4px;position:sticky;top:70px;max-height:calc(100vh - 156px);overflow:auto}
+.plugin-nav button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#425878;margin:0;padding:8px 12px;font-size:14px;text-align:left}
 .plugin-nav button[aria-pressed=true]{color:#184ec2;background:#eaf1ff}
-.plugin-nav span{display:inline-block;margin-left:6px;padding:0 6px;font-size:12px;background:#405d9614;border-radius:6px}
-.plugin-form{padding:0;margin:18px 0;border:none}
+.plugin-nav span{margin-left:auto;padding:0 7px;font-size:12px;background:#405d9610;border-radius:6px;font-variant-numeric:tabular-nums}
+.plugin-nav button[data-dirty=true]:before{content:"";width:6px;height:6px;border-radius:50%;background:#c16b05;flex:none}
+.plugin-form{min-width:0;padding:0;margin:0 0 18px;border:none}
+.plugin-save,.plugin-list-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plugin-pane h3{margin:4px 0 14px}
+.plugin-pane .plugin-list-head h3{margin:0}
 .plugin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
 #pluginsettings .plugin-field label{margin:0;font-weight:600;font-size:14px}
 #pluginsettings .plugin-field small{margin:5px 0 0;line-height:1.55}
 #pluginsettings .plugin-field input[type=checkbox]{float:left;margin:3px 8px 3px 0}
-#pluginsettings .plugin-field:has(>label>input[type=checkbox]){align-self:center}
 #pluginsettings .plugin-field .plugin-field label{margin-top:6px;font-size:13px;font-weight:400;color:#52667f}
 #pluginsettings .plugin-field .plugin-field input{margin-top:2px;width:16px;height:16px}
-.plugin-field :is(input,textarea){font-weight:400;font-size:15px;scroll-margin-block:155px 95px}
+.plugin-field :is(input,textarea,select){font-weight:400;font-size:15px;scroll-margin-block:125px 95px}
+.plugin-field:has(>label>input[type=checkbox]):not(.plugin-field .plugin-field){background:#f6f8fb;border-radius:8px;padding:12px;align-self:stretch}
+.plugin-field:has(>label>input[type=checkbox])>label{cursor:pointer}
+.plugin-grid>.plugin-field:has(>label>input[type=checkbox])>small{padding-left:25px}
+.plugin-grid>.plugin-field:has(>label>.plugin-switch)>small{padding-left:45px}
 .plugin-field textarea{margin-top:5px;min-height:130px;font-family:inherit}
 .plugin-field.wide{grid-column:1/-1}
+.number-groups{grid-column:1/-1;display:flex;gap:12px 24px;flex-wrap:wrap;background:#f6f8fb;border-radius:8px;padding:14px 16px}
+.number-group{flex:1 1 175px;min-width:0;font-size:14px;font-weight:600}
+.number-group:last-of-type:has(input:only-of-type){flex-basis:132px}
+.number-values{display:flex;align-items:center;gap:7px;margin-top:6px;color:#52667f;font-size:13px;font-weight:400;white-space:nowrap}
+.number-values input[type=number]{flex:1;width:0;max-width:98px;margin:0;padding:6px 5px 6px 10px;color:#243449;font-size:15px;font-variant-numeric:tabular-nums;scroll-margin-block:120px 95px}
+.number-groups small:empty{display:none!important}#pluginsettings .number-groups small{order:1;margin:0;flex-basis:100%;line-height:1.55}
+@media(max-width:760px){
+ .number-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}
+ .number-values input[type=number]{max-width:none;font-size:16px}
+ .number-values input:only-of-type{flex:none;width:calc((100% - 60px)/2)}
+}
 .plugin-field select{display:block;margin:5px 0 0;width:100%;font-weight:400}
 .plugin-field output{display:block;white-space:pre-line;font-size:14px;font-weight:400;color:#425878;margin-top:6px;line-height:1.7}
 .plugin-choice,.plugin-values,.plugin-list-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
 .plugin-choice button,.plugin-values button,.plugin-list-tools button{margin:0;padding:6px 10px;min-height:34px;font-size:14px}
 .plugin-choice button[aria-pressed=true],.plugin-list-tools button[aria-pressed=true]{background:#eaf1ff;border-color:#8faeea;color:#184ec2}
 .plugin-values>input{flex:1;margin:0!important;min-width:108px}
-.plugin-switch{appearance:none;float:none!important;position:relative;width:37px!important;height:22px!important;border:none;background:#9baabe;padding:0;vertical-align:middle;border-radius:15px;margin:0 8px!important}
+.plugin-switch{appearance:none;float:none!important;position:relative;width:37px!important;height:22px!important;border:none;background:#9baabe;padding:0;vertical-align:middle;border-radius:15px;margin:0 8px 0 0!important}
 .plugin-switch:checked{background:#2563eb}
 .plugin-switch:before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:white}
 .plugin-switch:checked:before{left:18px}
 .plugin-entry .plugin-subtitle{display:block;color:#52667f;margin:6px 0 0 22px;font-size:13px;font-weight:400}
-.plugin-entry summary:has(.plugin-switch){font-size:16px}
+.plugin-entry summary:has(.plugin-switch){position:relative;padding-right:64px;font-size:15px}
+.plugin-entry summary .plugin-switch{position:absolute;right:6px;top:14px}
 .plugin-list-tools input[type=search]{flex:1;min-width:160px}
 .plugin-save,.plugin-list-head{justify-content:space-between}
-.plugin-save{position:sticky;bottom:0;z-index:2;background:#fff;border-top:1px solid #dce5f0;padding:12px 0;font-size:14px}
+.plugin-save{position:sticky;bottom:0;z-index:2;background:#fff;border-top:1px solid #dce5f0;padding:12px 0;margin-bottom:-12px;font-size:14px}
+.plugin-save button{min-width:120px}
+.plugin-save .signal{font-weight:500}
+.plugin-save .signal:before{width:7px;height:7px}
 .plugin-save button,.plugin-list-head button{margin:0}
 .plugin-list{grid-column:1/-1}
 .plugin-pane p,.plugin-list p{color:#52667f;font-size:14px;margin:4px 0 14px}
+.plugin-list-head button{color:#184ec2;background:#edf4ff;border-color:#cedffd;padding:6px 12px;min-height:36px;font-size:14px}
 .plugin-list input[type=search]{display:block;width:100%;margin:0}
 .plugin-list .plugin-empty{text-align:center;padding:24px 12px;border:1px dashed #bdcadb;border-radius:10px;margin:12px 0}
 .plugin-entry{border:1px solid #dce5f0;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
@@ -133,39 +171,72 @@ main:has(#panel[hidden]) .page-header{justify-content:center}
 .plugin-action pre{max-height:420px;overflow:auto;padding:12px;background:#f7f9fd;border-radius:8px}
 @media(max-width:760px){
  .plugin-grid{grid-template-columns:minmax(0,1fr);gap:14px}
- .plugin-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .plugin-nav button:last-child:nth-child(odd){grid-column:1/-1}
- .plugin-nav button{padding:6px 2px;font-size:13px}
- .plugin-nav span{margin-left:3px;padding:0 4px}
+ .plugin-layout{display:block}
+ .plugin-nav{display:none}
+ .plugin-picker+.plugin-form .plugin-pane>h3,.plugin-picker+.plugin-form .plugin-list-head h3{display:none}
+ .plugin-picker+.plugin-form .plugin-list-head{justify-content:flex-end;margin-bottom:6px}
+ select.plugin-picker{display:block;width:100%;margin:0 0 14px;background:#f2f6ff;color:#184ec2;border-color:#cedffd;font-weight:600}
+ .plugin-item{grid-template-columns:1fr auto;gap:8px;padding:12px 0}
+ .plugin-item>div:last-child{grid-column:1/-1;justify-content:flex-start}
+ .plugin-item>div:last-child:empty{display:none}
+ #editortitle{font-size:16px}
+ .plugin-save .signal{flex:1}
+ .plugin-save button{min-width:0}
+ .plugin-list-tools input[type=search]{flex-basis:100%}
  .plugin-entry>.plugin-grid,.plugin-entry>.plugin-action,.plugin-entry summary{padding:12px}
  .plugin-save,.plugin-list-head{font-size:13px}
  .plugin-list-head button{padding:6px 9px;font-size:13px}
- .plugin-field :is(input,textarea){font-size:16px}
+ .plugin-field :is(input,textarea,select){font-size:16px}
+}
+@media(max-width:470px){
+ #editortitle{order:1;flex-basis:100%}
+ #reloadplugin{margin-left:auto}
 }
 </style>
-<main><header class="page-header"><span class="brand" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="5" y="9" width="22" height="17" rx="6"/><path d="M16 9V5m-4 11v3m8-3v3M2 16v3m28-3v3"/><circle cx="16" cy="4" r="1" fill="currentColor"/></svg></span><div><div class="eyebrow">XSBOT<span> · CONTROL PANEL</span></div><h1>机器人管理</h1></div><button id="signout" hidden onclick="logout()">退出登录</button></header><p id="notice" role="status" aria-live="polite"></p><section id="login"><h2>登录管理台</h2><p><small>使用管理员账号登录，管理 Core、插件与规则。</small></p><form onsubmit="login();return false"><label>用户名 <input id="username" autocomplete="username" required></label><label>密码 <input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">登录</button></form></section>
-<div id="panel" hidden><nav id="navigation" class="section-nav" aria-label="管理页面导航"><a href="#overview">运行状态</a><a href="#coreconfig">Core 配置</a><a href="#plugins">插件管理</a><a href="#rules">插件与规则</a><a href="#logs">日志</a><a href="#account">管理员账号</a></nav>
-<div id="work"><section id="overview"><div class="section-head"><h2>运行状态</h2><a id="napcat" target="_blank" rel="noopener">NapCat 管理界面 ↗</a><button onclick="loadState()">刷新状态</button><button class="danger" onclick="api('/api/restart','POST',{}).then(()=>note('正在重启 Core，请稍后重新登录')).catch(fail)">重启 Core</button></div><div id="summary" aria-live="polite"></div><div id="state"></div><small id="revision"></small><details><summary>对照运行配置、正式配置与编辑草稿</summary><div id="configcompare" style="overflow-x:auto"></div></details></section>
+<main><header class="page-header"><span class="brand" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="5" y="9" width="22" height="17" rx="6"/><path d="M16 9V5m-4 11v3m8-3v3M2 16v3m28-3v3"/><circle cx="16" cy="4" r="1" fill="currentColor"/></svg></span><div><div class="eyebrow">XSBOT<span> · CONTROL PANEL</span></div><h1>机器人管理</h1></div><button id="signout" hidden onclick="logout()">退出登录</button></header><div id="notice" role="status" aria-live="polite"></div><section id="login"><h2>登录管理台</h2><p><small>使用管理员账号登录，管理 Core、插件与规则。</small></p><form onsubmit="login();return false"><label>用户名 <input id="username" autocomplete="username" required></label><label>密码 <input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">登录</button></form></section>
+<div id="panel" hidden><nav id="navigation" class="section-nav" aria-label="管理页面导航"><a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>运行状态</a><a href="#coreconfig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6m4 0h6M4 17h10m4 0h2M10 4v6h4V4zM14 14v6h4v-6z"/></svg>Core 配置</a><a href="#plugins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v6m8-6v6M5 8h14v4a7 7 0 0 1-14 0zM12 19v3"/></svg>插件管理</a><a href="#rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h6v6H3zM15 14h6v6h-6zM6 10v5q0 2 2 2h7M12 14l3 3-3 3"/></svg>插件与规则</a><a href="#logs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></svg>日志</a><a href="#account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>管理员账号</a></nav>
+<div id="work" hidden><section id="overview"><div class="section-head"><h2>运行状态</h2><a id="napcat" target="_blank" rel="noopener">NapCat 管理界面 ↗</a><button onclick="loadState()">刷新状态</button><button class="danger" onclick="api('/api/restart','POST',{}).then(()=>note('正在重启 Core，请稍后重新登录')).catch(fail)">重启 Core</button></div><div id="summary" aria-live="polite"></div><div id="state"></div><small id="revision"></small><details id="compare" ontoggle="renderConfigComparison()"><summary>对照运行配置、正式配置与编辑草稿</summary><div id="configcompare" style="overflow-x:auto"></div></details></section>
 <section id="coreconfig"><h2>Core 配置</h2><p>保存仅修改草稿；更新正式配置后需重启。连接凭据不会回显，留空表示保留。</p><div id="coreform"></div><button class="primary" onclick="saveCore()">保存草稿</button><button onclick="applyCore()">更新 Core 配置</button><button onclick="reviewCore()">查看当前正式配置</button><button onclick="rebaseCore()">已核对，保留草稿继续编辑</button><pre id="corebaseline" hidden></pre></section>
-<section id="plugins"><h2>插件管理</h2><p>插件按能力提供配置和文档编辑入口。保存不会修改 Core Rule。</p><button onclick="loadPluginManagement().catch(fail)">刷新插件列表</button><div id="pluginmanagement"></div><div id="pluginsettings"></div><div id="plugindocuments"></div></section>
+<section id="plugins">
+<div id="directory">
+ <div class="section-head"><h2>插件管理</h2><button id="refreshplugins" onclick="loadPluginManagement().catch(fail)">刷新插件列表</button></div>
+ <div id="pluginmanagement"></div>
+ <p class="plugin-hint">插件配置单独保存。启用和优先级在 <a href="#coreconfig">Core 配置</a> 中修改，消息权限在 <a href="#rules">插件与规则</a> 中设置。</p>
+</div>
+<div id="editor" hidden>
+ <div class="section-head"><button id="backplugins" onclick="pluginView('directory')">‹ 插件列表</button><h2 id="editortitle"></h2><button id="reloadplugin" onclick="openPluginSettings(pluginSettingsID).catch(fail)">重新读取</button></div>
+ <div id="pluginsettings"></div><div id="plugindocuments"></div>
+</div>
+</section>
 <section id="rules"><h2>插件与规则</h2><label>插件 <select id="plugin" onchange="loadRule()"></select></label><button onclick="ruleAction(addRule)">添加规则</button><button onclick="ruleAction(showRuleForm)">切换表单</button><button onclick="ruleAction(toYAML)">切换 YAML</button><div id="ruleform"></div><textarea id="yaml" hidden spellcheck="false"></textarea><button class="primary" onclick="saveRule()">保存规则草稿</button><button onclick="applyRule()">更新此插件规则</button><button onclick="ruleAction(reviewRule)">查看当前正式规则</button><button onclick="ruleAction(rebaseRule)">已核对，保留规则草稿继续编辑</button><pre id="rulebaseline" hidden></pre><small>权限名单为空表示拒绝。规则更新不会提交 Core 草稿。</small></section>
-<section id="logs"><h2>日志</h2><p>最新记录在前，每页最多 100 条；仅翻页时获取旧记录。翻页固定本次快照，刷新才获取新日志；快照保留 5 分钟。</p><div class="filters"><label>级别 <select id="level" onchange="logs(true)"><option value="">全部</option><option>INFO</option><option>DEBUG</option><option>WARN</option><option>ERROR</option></select></label><label>插件 <input id="logplugin" onchange="logs(true)"></label><label>关键词 <input id="keyword" onchange="logs(true)"></label></div><button id="logrefresh" onclick="logs(true)">刷新最新日志</button><button id="logprev" disabled onclick="logs(false,Math.max(0,offset-100))">上一页（较新）</button><button id="lognext" disabled onclick="logs(false,offset+100)">下一页（较旧）</button><a href="/api/logs/download">下载完整日志快照</a><p id="logpage"></p><pre id="logrows"></pre></section></div>
-<section id="account"><h2>管理员账号</h2><p>首次登录需先设置新密码，至少 12 个字符。修改后重新登录。</p><div class="account-fields"><label>用户名 <input id="newname" autocomplete="username"></label><label>新密码 <input id="newpass" type="password" autocomplete="new-password"></label></div><button class="primary" onclick="changeAccount()">保存账号</button></section></div><footer class="page-footer">xsbot · 个人机器人管理台</footer></main>
+<section id="logs"><h2>日志</h2><p>每页最多 100 条，按时间倒序显示。翻页使用同一份快照，保留 5 分钟。点击「刷新最新日志」获取新记录。</p><div class="filters"><label>级别 <select id="level" onchange="logs(true)"><option value="">全部</option><option>INFO</option><option>DEBUG</option><option>WARN</option><option>ERROR</option></select></label><label>插件 <input id="logplugin" onchange="logs(true)"></label><label>关键词 <input id="keyword" onchange="logs(true)"></label></div><button id="logrefresh" onclick="logs(true)">刷新最新日志</button><button id="logprev" disabled onclick="logs(false,Math.max(0,offset-100))">上一页（较新）</button><button id="lognext" disabled onclick="logs(false,offset+100)">下一页（较旧）</button><a href="/api/logs/download">下载完整日志快照</a><p id="logpage"></p><pre id="logrows"></pre></section></div>
+<section id="account" hidden><h2>管理员账号</h2><p>首次登录需先设置新密码，至少 12 个字符。修改后重新登录。</p><div class="account-fields"><label>用户名 <input id="newname" autocomplete="username"></label><label>新密码 <input id="newpass" type="password" autocomplete="new-password"></label></div><button class="primary" onclick="changeAccount()">保存账号</button></section></div><footer class="page-footer">xsbot · 个人机器人管理台</footer></main>
 <script>
 let csrf='',core={},base='',draft=null,form=null,mode='yaml',offset=0,installed={},coreReview=null,ruleReview=null;
 let coreRevision='',ruleRequest=0,ruleLoading=false,ruleBusy=false;
 let ruleID='',ruleSavedText='',ruleSavedForm='',coreSaved='',runtimeState=null,coreDraftDiffers=false,logSnapshot='',logMore=false,logRequest=0;
 const $=id=>document.getElementById(id);
-function note(text,error=false){$('notice').className=error?'':'info';$('notice').textContent=text}
+function note(text,error=false){$('notice').className=error?'':'info';const box=$('notice');box.textContent=text;
+ if(text){const close=pluginNode('button','×');close.setAttribute('aria-label','关闭提示');close.onclick=()=>note('');box.prepend(close)}}
 function fail(e){note(e.message||String(e),true)}
 const coreRebaseButton=document.querySelector('button[onclick="rebaseCore()"]'),ruleRebaseButton=document.querySelector('button[onclick="ruleAction(rebaseRule)"]');
 coreRebaseButton.hidden=true;ruleRebaseButton.hidden=true;
 async function api(path,method='GET',body){let r=await fetch(path,{method,credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Object.assign(Error(await r.text()),{status:r.status});return r.json()}
 async function login(){try{let v=await api('/api/login','POST',{Username:$('username').value,Password:$('password').value});$('password').value='';csrf=v.csrf;show(v.temporary)}catch(e){fail(e)}}
-async function show(temporary){$('login').hidden=true;$('signout').hidden=false;$('panel').hidden=false;$('work').hidden=temporary;$('navigation').hidden=temporary;$('newname').value=$('username').value;note(temporary?'请先修改临时密码':'');if(!temporary){await loadState();await loadCore();await loadPluginManagement().catch(fail);await logs(true);highlightSection()}}
+async function show(temporary){
+ $('login').hidden=true;$('signout').hidden=false;$('panel').hidden=false;
+ $('newname').value=$('username').value;$('navigation').hidden=temporary;
+ $('account').hidden=!temporary;note(temporary?'请先修改临时密码':'');
+ if(temporary)return;
+ await loadState();await loadCore();
+ $('work').hidden=false;showSection();
+ $('navigation').onclick=e=>{
+  if(e.target.closest('a[aria-current]')){e.preventDefault();window.scrollTo(0,0)}
+ }
+}
 async function logout(){try{await api('/api/logout','POST',{});location.reload()}catch(e){fail(e)}}
 async function changeAccount(){try{await api('/api/account','POST',{Username:$('newname').value,Password:$('newpass').value});location.reload()}catch(e){fail(e)}}
-async function loadState(){try{let s=await api('/api/state');runtimeState=s;installed=s.installed||{};renderState();$('napcat').href='https://'+location.hostname+':6099/webui/';let selected=ruleLoading?$('plugin').value:ruleID||$('plugin').value;$('plugin').replaceChildren();for(let p of s.plugins||[]){let o=document.createElement('option');o.value=p.ID;o.textContent=p.ID+(!installed[p.ID]?'（文件缺失）':p.Enabled?'':'（正式配置停用）');$('plugin').append(o)}if(selected&&![...$('plugin').options].some(o=>o.value===selected)){let o=document.createElement('option');o.value=selected;o.textContent=selected+'（保留当前编辑）';$('plugin').append(o)}if(selected)$('plugin').value=selected;if(!ruleID&&!ruleLoading&&$('plugin').value)await loadRule()}catch(e){fail(e)}}
+async function loadState(){try{let s=await api('/api/state');runtimeState=s;installed=s.installed||{};renderState();$('napcat').href='https://'+location.hostname+':6099/webui/';let selected=ruleLoading?$('plugin').value:ruleID||$('plugin').value;$('plugin').replaceChildren();for(let p of s.plugins||[]){let o=document.createElement('option');o.value=p.ID;o.textContent=p.ID+(!installed[p.ID]?'（文件缺失）':p.Enabled?'':'（正式配置停用）');$('plugin').append(o)}if(selected&&![...$('plugin').options].some(o=>o.value===selected)){let o=document.createElement('option');o.value=selected;o.textContent=selected+'（保留当前编辑）';$('plugin').append(o)}if(selected)$('plugin').value=selected;if(activeSection==='rules')await ensureRule()}catch(e){fail(e)}}
 const labels={Connection:'OneBot 连接',WS:'连接地址',Token:'连接凭据',APISeconds:'API 超时（秒）',ConnectSeconds:'建连超时（秒）',EventBytes:'单事件上限（字节）',ResponseBytes:'API 回包上限（字节）',Buffer:'事件缓冲条数',SelfMessages:'处理自身消息',Media:'媒体',Enabled:'启用',ResourceBytes:'单资源上限（字节）',CapacityBytes:'缓存预算（字节）',Downloads:'同时下载数量',DownloadSeconds:'下载期限（秒）',TTLSeconds:'缓存有效期（秒）',ScanSeconds:'清理间隔（秒）',Web:'管理界面',Port:'端口',PublicIP:'服务器公网 IP',InitialUsername:'首次安装用户名',CloseSeconds:'关闭期限（秒）',LogLevel:'日志级别',Plugins:'插件'};
 const capacityUnits={EventBytes:[1024n,'KiB'],ResponseBytes:[1048576n,'MiB'],ResourceBytes:[1048576n,'MiB'],CapacityBytes:[1048576n,'MiB']};
 function capacityLabel(key){return labels[key].replace('字节',capacityUnits[key][1])}
@@ -203,21 +274,27 @@ function renderState(){
  $('revision').replaceChildren(part('span','规则修订　'),part('code',s.rule_revision||'未知'));
  renderConfigComparison()
 }
-function highlightSection(){
- const nav=$('navigation');
- if(nav.hidden||$('panel').hidden)return;
- const links=nav.querySelectorAll('a'), threshold=nav.offsetHeight+52;
- let active=links[0];
- for(const link of links)if($(link.hash.slice(1)).getBoundingClientRect().top<=threshold)active=link;
- if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2)active=links[links.length-1];
+let activeSection='';
+async function ensureRule(){
+ if(!ruleID&&!ruleLoading&&$('plugin').value)await loadRule()
+}
+function showSection(){
+ if($('panel').hidden||$('navigation').hidden||$('work').hidden)return;
+ const links=[...$('navigation').querySelectorAll('a')];
+ const active=links.find(a=>a.hash===location.hash)||links[0];
+ activeSection=active.hash.slice(1);
  for(const link of links){
-  if(link===active)link.setAttribute('aria-current','location');
+  $(link.hash.slice(1)).hidden=link!==active;
+  if(link===active)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current')
  }
+ window.scrollTo(0,0);
+ if(activeSection==='plugins'&&!pluginDirectory)loadPluginManagement().catch(fail);
+ if(activeSection==='rules')ensureRule();
+ if(activeSection==='logs'&&!logRequest)logs(true)
 }
-window.addEventListener('scroll',highlightSection,{passive:true});
-window.addEventListener('resize',highlightSection);
-function renderConfigComparison(){if(!runtimeState)return;let box=$('configcompare');box.replaceChildren();let p=document.createElement('p');p.textContent='编辑草稿：'+(JSON.stringify(core)!==coreSaved?'有未保存修改':'已保存：'+(coreDraftDiffers?'尚未应用':'与正式值一致')+'')+'。下表不回显 Token。';box.append(p);let table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse';let tr=document.createElement('tr');for(let title of ['配置项','正在运行','正式配置（重启生效）','当前编辑草稿']){let th=document.createElement('th');th.textContent=title;tr.append(th)}table.append(tr);let flatten=(v,prefix='',out={})=>{for(let [k,x]of Object.entries(v||{})){if(k==='Schema'||k==='Token')continue;let path=prefix?prefix+'.'+k:k;if(k==='Plugins'){out[path]=(x||[]).map(p=>p.ID+'：'+(p.Enabled?'启用':'停用')+'，优先级 '+p.Priority).join('；')||'无插件'}else if(x&&typeof x==='object')flatten(x,path,out);else out[path]=capacityUnits[k]?formatCapacity(x,capacityUnits[k][0])+' '+capacityUnits[k][1]:typeof x==='boolean'?(x?'是':'否'):String(x)}return out};let columns=[flatten(runtimeState.running_config),flatten(runtimeState.formal_config),flatten(core)];for(let key of Object.keys(columns[0])){let row=document.createElement('tr'),k=key.split('.').pop();for(let text of [(capacityUnits[k]?capacityLabel(k):labels[k]||k),...columns.map(c=>c[key]??'尚未读取')]){let cell=document.createElement('td');cell.textContent=text;cell.style.cssText='border-top:1px solid #dce2eb;padding:8px;overflow-wrap:anywhere';row.append(cell)}table.append(row)}box.append(table)}
+window.addEventListener('hashchange',showSection);
+function renderConfigComparison(){if(!runtimeState||!$('compare').open)return;let box=$('configcompare');box.replaceChildren();let p=document.createElement('p');p.textContent='编辑草稿：'+(JSON.stringify(core)!==coreSaved?'有未保存修改':'已保存：'+(coreDraftDiffers?'尚未应用':'与正式值一致')+'')+'。下表不回显 Token。';box.append(p);let table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse';let tr=document.createElement('tr');for(let title of ['配置项','正在运行','正式配置（重启生效）','当前编辑草稿']){let th=document.createElement('th');th.textContent=title;tr.append(th)}table.append(tr);let flatten=(v,prefix='',out={})=>{for(let [k,x]of Object.entries(v||{})){if(k==='Schema'||k==='Token')continue;let path=prefix?prefix+'.'+k:k;if(k==='Plugins'){out[path]=(x||[]).map(p=>p.ID+'：'+(p.Enabled?'启用':'停用')+'，优先级 '+p.Priority).join('；')||'无插件'}else if(x&&typeof x==='object')flatten(x,path,out);else out[path]=capacityUnits[k]?formatCapacity(x,capacityUnits[k][0])+' '+capacityUnits[k][1]:typeof x==='boolean'?(x?'是':'否'):String(x)}return out};let columns=[flatten(runtimeState.running_config),flatten(runtimeState.formal_config),flatten(core)];for(let key of Object.keys(columns[0])){let row=document.createElement('tr'),k=key.split('.').pop();for(let text of [(capacityUnits[k]?capacityLabel(k):labels[k]||k),...columns.map(c=>c[key]??'尚未读取')]){let cell=document.createElement('td');cell.textContent=text;cell.style.cssText='border-top:1px solid #dce2eb;padding:8px;overflow-wrap:anywhere';row.append(cell)}table.append(row)}box.append(table)}
 function renderCore(){$('coreform').replaceChildren();controls(core,$('coreform'))}
 function controls(value,container,section=''){for(let [k,v] of Object.entries(value)){
  if(k==='Schema')continue;
@@ -371,16 +448,18 @@ function pluginValueList(f,values,wrap){
  add.onclick=()=>insert('').focus()
 }
 function pluginFields(fields,values,box,inPanel=false){
- pluginDefaults(fields,values);
  const grid=pluginNode('div','','plugin-grid');box.append(grid);
- let priorPassword=null;
+ let priorPassword=null,groups=null;
  const rules=[],previews=[];
  function refresh(){for(const [wrap,condition] of rules)wrap.hidden=!condition.label.split(',').includes(String(values[condition.key]))}
  grid.addEventListener('input',()=>{refresh();for(const output of previews)output.textContent='设置已修改，请重新预览'});
  for(const f of fields||[]){
+  const condition=pluginMeta(f,'when');
+  const group=f.kind==='number'&&!condition&&pluginMeta(f,'number_group');
+  if(!group)groups=null;
   if(f.kind==='list'){pluginList(f,values[f.key],grid);priorPassword=null;continue}
   const wrap=pluginNode('div','','plugin-field'),line=pluginNode('label',f.label+' ');
-  const condition=pluginMeta(f,'when'),role=pluginMeta(f,'role')?.label;
+  const role=pluginMeta(f,'role')?.label;
   if(condition)rules.push([wrap,condition]);
   if(role==='wide'||f.kind==='multiselect')wrap.classList.add('wide');
   if(['readonly','multiselect','date_list','time_list'].includes(f.kind)){
@@ -423,6 +502,25 @@ function pluginFields(fields,values,box,inPanel=false){
    if(inPanel&&f.kind==='number'&&input.value===''){values[f.key]=null;return}
    values[f.key]=input.type==='checkbox'?input.checked:f.kind==='number'?Number(input.value):input.value
   };
+  if(group){
+   priorPassword=null;
+   if(!groups){
+    const box=pluginNode('div','','number-groups'),hint=pluginNode('small');
+    box.append(hint);grid.append(box);groups={box,hint}
+   }
+   if(!groups.controls||groups.label!==group.label){
+    const row=pluginNode('div',group.label,'number-group');
+    row.setAttribute('role','group');row.setAttribute('aria-label',group.label);
+    groups.label=group.label;
+    groups.controls=pluginNode('div','','number-values');
+    groups.unit=pluginNode('span',group.hint);groups.controls.append(groups.unit);
+    row.append(groups.controls);groups.box.append(row)
+   }else groups.controls.insertBefore(pluginNode('span','至'),groups.unit);
+   input.setAttribute('aria-label',f.label);
+   groups.controls.insertBefore(input,groups.unit);
+   if(f.hint)groups.hint.textContent+=f.hint;
+   continue
+  }
   line.append(input);wrap.append(line);
   if(f.hint)wrap.append(pluginNode('small',f.hint));
   if(priorPassword&&f.kind==='checkbox')priorPassword.append(wrap);
@@ -434,7 +532,7 @@ function pluginFields(fields,values,box,inPanel=false){
 function pluginList(f,items,box){
  const list=pluginNode('div','','plugin-list'),head=pluginNode('div','','plugin-list-head');
  const add=pluginNode('button','添加'+f.label);
- head.append(pluginNode('strong',f.label+' · '+items.length),add);list.append(head);box.append(list);
+ head.append(pluginNode('h3',f.label+' · '+items.length),add);list.append(head);box.append(list);
  if(f.hint)list.append(pluginNode('p',f.hint));
  // Limit summaries and filtering to short fields. Never preview passwords or long content.
  const rows=[],titles=(f.fields||[]).filter(c=>['text','select','time_list'].includes(c.kind)&&pluginMeta(c,'role')?.label==='title');
@@ -444,7 +542,7 @@ function pluginList(f,items,box){
  const empty=pluginNode('p',items.length?'没有匹配的条目':'暂无'+f.label,'plugin-empty');
  empty.hidden=!!items.length;
  let refilter=()=>{};
- if((items.length>5||toggle&&items.length)&&keys.length){
+ if(items.length&&keys.length){
   const actions=pluginNode('div','','plugin-list-tools'),filters=[];let filter='';
   const search=pluginNode('input');search.type='search';search.placeholder='查找'+keys.map(k=>k.label).join('、');
   search.setAttribute('aria-label',search.placeholder);
@@ -466,12 +564,17 @@ function pluginList(f,items,box){
  list.append(empty);
  for(const [index,item] of items.entries()){
   const row=pluginNode('details','','plugin-entry'),summary=pluginNode('summary');
+  row.setAttribute('data-index',String(index));
   const caption=pluginNode('span'),del=pluginNode('button','移除此项','danger');
   const indicator=pluginNode(toggle?'input':'span'),subtitle=pluginNode('span','','plugin-subtitle');
   if(toggle){
    indicator.type='checkbox';indicator.className='plugin-switch';indicator.setAttribute('role','switch');indicator.setAttribute('aria-label',flag.label+'第 '+(index+1)+' 项');
    indicator.onclick=e=>e.stopPropagation();
-   indicator.oninput=()=>{item[flag.key]=indicator.checked;row.querySelector(':scope > .plugin-grid .plugin-switch').checked=indicator.checked}
+   indicator.oninput=()=>{
+    item[flag.key]=indicator.checked;
+    const control=row.querySelector(':scope > .plugin-grid .plugin-switch');
+    if(control)control.checked=indicator.checked
+   }
   }
   const update=()=>{
    const names=keys.map(k=>{
@@ -492,27 +595,82 @@ function pluginList(f,items,box){
   if(details.length){subtitle.textContent=details.map(k=>String(item[k.key]||'').split('\n')[0]).filter(Boolean).join(' · ');summary.append(subtitle)}
   row.append(summary);
   row.open=expandedPluginRows.has(item);
-  row.ontoggle=()=>{if(row.open)expandedPluginRows.add(item);else expandedPluginRows.delete(item)};
-  row.oninput=e=>{update();subtitle.textContent='有未保存的修改';if(toggle&&e.target.classList.contains('plugin-switch'))refilter()};
-  pluginFields(f.fields,item,row);
+  let built=false;
+  function expand(){
+   if(!row.open){expandedPluginRows.delete(item);return}
+   expandedPluginRows.add(item);
+   if(built)return;
+   pluginFields(f.fields,item,row);row.append(del);built=true
+  }
+  row.ontoggle=expand;
+  row.oninput=e=>{
+   update();
+   if(details.length)subtitle.textContent='保存后更新状态';
+   if(toggle&&e.target.classList.contains('plugin-switch'))refilter()
+  };
   del.onclick=()=>{
    if(!confirm('从'+f.label+'移除第 '+(index+1)+' 项？保存后生效。'))return;
    items.splice(index,1);renderPluginSettings()
   };
-  row.append(del);rows.push(row);list.append(row);
+  rows.push(row);list.append(row);
   if(item===newPluginRow){newPluginRow=null;row.open=true;row.className+=' plugin-new'}
+  if(row.open)expand()
  }
  if(toggle)refilter();
  add.onclick=()=>{
   const item=pluginDefaults(f.fields,{});items.push(item);expandedPluginRows.add(item);
   newPluginRow=item;renderPluginSettings();
-  $('pluginsettings').querySelector('.plugin-new input, .plugin-new textarea')?.focus()
+  $('pluginsettings').querySelector('.plugin-new .plugin-field :is(input,textarea,select)')?.focus()
  }
 }
-async function loadPluginManagement(){if(pluginSettingsBusy)throw Error('正在执行插件操作');let rows=await api('/api/plugin-config'),box=$('pluginmanagement');box.replaceChildren();let seen=new Set();documentCapablePlugins=new Set(rows.filter(p=>p.document_editable).map(p=>p.id));
- for(let p of rows){seen.add(p.id);let row=document.createElement('div');row.className='row';let name=document.createElement('strong');name.textContent=p.name+' ('+p.id+') '+p.version+' · '+({ready:'已就绪',initializing:'初始化中',initialization_failed:'初始化失败'}[p.state]||p.state);row.append(name);if(p.configurable){let b=document.createElement('button');b.textContent='配置';b.disabled=p.state!=='ready';b.onclick=()=>openPluginSettings(p.id).catch(fail);row.append(b)}if(p.document_editable){let b=document.createElement('button');b.textContent='编辑文档';b.disabled=p.state!=='ready';b.onclick=()=>openPluginDocuments(p.id).catch(fail);row.append(b)}box.append(row)}
- for(let p of runtimeState?.formal_config?.Plugins||[]){if(seen.has(p.ID))continue;let row=document.createElement('p');row.textContent=p.ID+' · '+(!installed[p.ID]?'文件缺失':!p.Enabled?'已停用，启用并重启后可配置':'本次运行不可用，检查优先级、规则或等待重启');box.append(row)}
- if(!rows.length&&!runtimeState?.formal_config?.Plugins?.length){let p=document.createElement('p');p.textContent='当前没有插件';box.append(p)}
+let pluginDirectory=null;
+function setPluginBusy(busy){
+ pluginSettingsBusy=busy;
+ $('plugins').inert=busy;
+ $('plugins').setAttribute('aria-busy',String(busy))
+}
+function pluginView(view){
+ const list=view==='directory',settings=view==='pluginsettings';
+ $('directory').hidden=!list;$('editor').hidden=list;
+ $('pluginsettings').hidden=!settings;$('plugindocuments').hidden=view!=='plugindocuments';
+ $('reloadplugin').hidden=!settings;
+ if(list)renderDirectory();
+ else $('editortitle').textContent=settings?pluginSettingsID+' 配置':pluginDocuments.id+' 文档编辑';
+ if(activeSection==='plugins')window.scrollTo(0,0)
+}
+async function loadPluginManagement(){
+ const refresh=$('refreshplugins');
+ if(refresh.disabled)return;
+ refresh.disabled=true;refresh.textContent='正在读取…';
+ try{
+  pluginDirectory=await api('/api/plugin-config')||[];
+  documentCapablePlugins=new Set(pluginDirectory.filter(p=>p.document_editable).map(p=>p.id));
+  renderDirectory()
+ }finally{refresh.disabled=false;refresh.textContent='刷新插件列表'}
+}
+function renderDirectory(){
+ const box=$('pluginmanagement');box.replaceChildren();
+ const seen=new Set();
+ for(const p of pluginDirectory||[]){
+  seen.add(p.id);
+  const row=pluginNode('div','','plugin-item'),name=pluginNode('div'),actions=pluginNode('div');
+  name.append(pluginNode('strong',p.name||p.id),pluginNode('small',[p.name!==p.id?p.id:'',p.version].filter(Boolean).join(' · ')));
+  const [state,tone]=({ready:['已就绪','good'],initializing:['初始化中','warn'],initialization_failed:['初始化失败','bad']})[p.state]||[p.state,'muted'];
+  function entry(label,view,resume,open){
+   const button=pluginNode('button',resume?'继续'+label:label);
+   button.disabled=p.state!=='ready';
+   button.onclick=()=>resume?pluginView(view):open(p.id).catch(fail);
+   actions.append(button)
+  }
+  if(p.configurable)entry('配置','pluginsettings',pluginSettings&&pluginSettingsID===p.id,openPluginSettings);
+  if(p.document_editable)entry('编辑文档','plugindocuments',pluginDocuments?.id===p.id,openPluginDocuments);
+  row.append(name,pluginNode('span',state,'signal '+tone),actions);box.append(row)
+ }
+ for(const p of runtimeState?.formal_config?.Plugins||[]){
+  if(seen.has(p.ID))continue;
+  box.append(pluginNode('p',p.ID+' · '+(!installed[p.ID]?'文件缺失':!p.Enabled?'已停用，启用并重启后可配置':'本次运行不可用，检查优先级、规则或等待重启'),'warn'))
+ }
+ if(!pluginDirectory?.length&&!runtimeState?.formal_config?.Plugins?.length)box.append(pluginNode('p','当前没有插件','muted'))
 }
 function setPluginSettings(id,config){
  const values=pluginDefaults(config.fields,JSON.parse(config.values));
@@ -522,13 +680,14 @@ async function openPluginSettings(id){
  if(pluginSettingsBusy||pluginDocumentsBusy)throw Error('正在执行插件操作');
  if(pluginDocuments&&pluginDocuments.id!==id&&pluginDocumentsDirty()&&!confirm('文档有未保存修改，放弃并切换插件吗？'))return;
  if(pluginSettingsDirty()&&!confirm('插件配置有未保存修改，放弃并重新读取吗？'))return;
- pluginSettingsBusy=true;renderPluginSettings();
+ setPluginBusy(true);
  try{
   const config=await api('/api/plugin-config?id='+encodeURIComponent(id));
   setPluginSettings(id,config);
   if(pluginDocuments&&pluginDocuments.id!==id){pluginDocuments=null;renderPluginDocuments()}
-  pluginPanel='';pluginActionStates=Object.create(null)
- }finally{pluginSettingsBusy=false;renderPluginSettings()}
+  pluginPanel='';pluginActionStates=Object.create(null);pluginView('pluginsettings')
+ }finally{setPluginBusy(false)}
+ renderPluginSettings()
 }
 function pluginPanels(){
  const fields=pluginSettings.fields||[],panels=[];
@@ -543,39 +702,81 @@ function pluginPanels(){
 }
 function renderPluginSettings(){
  const box=$('pluginsettings');box.replaceChildren();if(!pluginSettings)return;
- const panels=pluginPanels(),nav=pluginNode('div','','plugin-nav');
+ const panels=pluginPanels(),layout=pluginNode('div'),nav=pluginNode('nav','','plugin-nav');
  if(!panels.some(p=>p.id===pluginPanel))pluginPanel=panels[0]?.id;
  const form=pluginNode('fieldset','','plugin-form');form.disabled=pluginSettingsBusy;
- box.append(pluginNode('h3',pluginSettingsID+' 配置'));
- if(panels.length>1)box.append(nav);
- box.append(form);
+ const picker=pluginNode('select','','plugin-picker');
+ nav.setAttribute('aria-label','配置分区');picker.setAttribute('aria-label','配置分区');
+ picker.disabled=pluginSettingsBusy;
+ picker.onchange=()=>{pluginPanel=picker.value;showPanel()};
+ if(panels.length>1){layout.className='plugin-layout';layout.append(nav,picker)}
+ layout.append(form);box.append(layout);
+ const saved=JSON.parse(pluginSettingsSaved||'{}');
+ // Adding or removing rows rebuilds the list. During typing only compare the edited row.
+ function changed(section,target){
+  const {panel}=section;
+  if(panel.count===undefined){
+   const keys=panel.key?[panel.key]:panel.fields.map(f=>f.key);
+   return keys.some(k=>JSON.stringify(pluginSettingsValues[k])!==JSON.stringify(saved[k]))
+  }
+  const key=panel.fields[0].key,items=pluginSettingsValues[key],original=saved[key]||[];
+  if(items.length!==original.length)return true;
+  const dirty=section.changedRows??=new Set();
+  const check=i=>{
+   if(JSON.stringify(items[i])===JSON.stringify(original[i]))dirty.delete(i);
+   else dirty.add(i)
+  };
+  const row=target?.closest?.('.plugin-pane > .plugin-grid > .plugin-list > .plugin-entry');
+  if(row)check(Number(row.dataset.index));
+  else for(let i=0;i<items.length;i++)check(i);
+  return dirty.size>0
+ }
  const sections=panels.map(panel=>{
   const button=pluginNode('button',panel.label),body=pluginNode('div','','plugin-pane');
   if(panel.count!==undefined)button.append(pluginNode('span',String(panel.count)));
   button.disabled=pluginSettingsBusy;
-  button.onclick=()=>{pluginPanel=panel.id;showPanel()};
+  button.onclick=()=>{
+   pluginPanel=panel.id;showPanel();
+   if(activeSection==='plugins')window.scrollTo(0,0)
+  };
+  const option=new Option(panel.label,panel.id);picker.add(option);
   nav.append(button);form.append(body);
-  if(panel.id==='actions')pluginActions(body);
-  else if(panel.key){
-   if(panel.hint)body.append(pluginNode('p',panel.hint));
-   pluginFields(panel.fields,pluginSettingsValues[panel.key],body,true)
-  }
-  else pluginFields(panel.fields,pluginSettingsValues,body);
-  return {panel,button,body}
+  return {panel,button,body,option,built:false,dirty:false}
  });
  function showPanel(){
-  for(const {panel,button,body} of sections){
-   body.hidden=panel.id!==pluginPanel;button.setAttribute('aria-pressed',String(!body.hidden))
+  picker.value=pluginPanel;
+  for(const section of sections){
+   const {panel,button,body}=section;
+   body.hidden=panel.id!==pluginPanel;button.setAttribute('aria-pressed',String(!body.hidden));
+   if(body.hidden||section.built)continue;
+   if(panel.count===undefined)body.append(pluginNode('h3',panel.label));
+   if(panel.hint)body.append(pluginNode('p',panel.hint));
+   if(panel.id==='actions')pluginActions(body);
+   else pluginFields(panel.fields,panel.key?pluginSettingsValues[panel.key]:pluginSettingsValues,body,!!panel.key);
+   section.built=true
   }
  }
  showPanel();
  if(!pluginSettings.fields?.length)return;
  const bar=pluginNode('div','','plugin-save'),status=pluginNode('span'),save=pluginNode('button','保存并生效','primary');
- function update(){
-  const dirty=pluginSettingsDirty();
-  status.textContent=dirty?'有未保存的修改':'已保存';
-  status.className=dirty?'warn':'good';
-  save.disabled=pluginSettingsBusy||!dirty
+ status.setAttribute('role','status');
+ function update(event){
+  if(event&&(event.target.type==='search'||pluginPanel==='actions'))return;
+  for(const section of sections){
+   const {panel,button,option}=section;
+   if(panel.id==='actions'||event&&panel.id!==pluginPanel)continue;
+   const dirty=changed(section,event?.target);
+   if(event&&dirty===section.dirty)return;
+   section.dirty=dirty;
+   const title=panel.label+(panel.count===undefined?'':' · '+panel.count)+(section.dirty?'（未保存）':'');
+   option.textContent=title;
+   button.setAttribute('data-dirty',String(section.dirty));
+   button.setAttribute('aria-label',title)
+  }
+  const n=sections.filter(s=>s.dirty).length;
+  status.textContent=n?n+' 个分区有修改，将一并保存':'已保存';
+  status.className='signal '+(n?'warn':'good');
+  save.disabled=pluginSettingsBusy||!n
  }
  form.oninput=update;update();
  save.onclick=()=>savePluginSettings().catch(e=>note(pluginError(e),true));
@@ -589,7 +790,7 @@ function pluginActions(box){
  box.append(pluginNode('p','管理操作使用已保存的配置。修改配置后，请先保存。'));
  if(documentCapablePlugins.has(pluginSettingsID)){
   const edit=pluginNode('button','编辑插件文档');
-  edit.disabled=pluginDocumentsBusy;edit.onclick=()=>openPluginDocuments(pluginSettingsID).catch(fail);box.append(edit)
+  edit.disabled=pluginDocumentsBusy;edit.onclick=()=>pluginDocuments?.id===pluginSettingsID?pluginView('plugindocuments'):openPluginDocuments(pluginSettingsID).catch(fail);box.append(edit)
  }
  for(const action of pluginSettings.actions||[]){
   const state=pluginActionStates[action.id]||(pluginActionStates[action.id]={values:{},message:'',error:false});
@@ -598,7 +799,7 @@ function pluginActions(box){
    const row=pluginNode('details','','plugin-entry');
    row.open=!!state.open;row.ontoggle=()=>{state.open=row.open};
    row.append(pluginNode('summary',action.label),area);box.append(row);
-   pluginFields(action.fields,state.values,area);
+   pluginFields(action.fields,pluginDefaults(action.fields,state.values),area);
   }else box.append(area);
   button.onclick=()=>{state.open=true;return runPluginAction(action,state.values)};
   const result=pluginNode('pre',state.message,state.error?'bad':'');result.role='status';result.hidden=!state.message;
@@ -610,7 +811,7 @@ async function savePluginSettings(){
  for(const panel of pluginPanels())if(panel.key){
   for(const f of panel.fields||[])if(f.kind==='number'&&pluginSettingsValues[panel.key][f.key]===null)throw Error('请填写「'+panel.label+'」中的「'+f.label+'」')
  }
- pluginSettingsBusy=true;renderPluginSettings();
+ setPluginBusy(true);
  try{
   await api('/api/plugin-config','POST',{ID:pluginSettingsID,Revision:pluginSettings.revision,Values:JSON.stringify(pluginSettingsValues)});
   // The submitted revision is spent. Never retain the submitted secrets as a saved snapshot.
@@ -619,10 +820,12 @@ async function savePluginSettings(){
    const config=await api('/api/plugin-config?id='+encodeURIComponent(pluginSettingsID));
    setPluginSettings(pluginSettingsID,config)
   }catch{
+   pluginView('directory');
    throw Error('插件配置已保存并生效，但重新读取失败。请再次点击「配置」获取最新内容。')
   }
   note('插件配置已保存并生效，Core Rule 未修改')
- }finally{pluginSettingsBusy=false;renderPluginSettings()}
+ }finally{setPluginBusy(false)}
+ renderPluginSettings()
 }
 async function runPluginAction(action,values){
  if(pluginSettingsBusy||!pluginSettings)return;
@@ -630,11 +833,11 @@ async function runPluginAction(action,values){
  try{
   if(pluginSettingsDirty())throw Error('请先保存插件配置，管理操作使用已保存配置');
   if(action.confirm&&!confirm(action.confirm))return;
-  pluginSettingsBusy=true;state.message='正在执行…';state.error=false;renderPluginSettings();
+  setPluginBusy(true);state.message='正在执行…';state.error=false;renderPluginSettings();
   const v=await api('/api/plugin-action','POST',{ID:pluginSettingsID,Revision:pluginSettings.revision,Action:action.id,Input:JSON.stringify(values)});
   state.message=v.message
  }catch(e){state.message=pluginError(e);state.error=true}
- finally{pluginSettingsBusy=false;renderPluginSettings()}
+ finally{setPluginBusy(false);renderPluginSettings()}
 }
 
 
@@ -645,18 +848,21 @@ async function openPluginDocuments(id){
  if(pluginDocumentsBusy||pluginSettingsBusy)throw Error('正在执行插件操作');
  if(pluginDocumentsDirty()&&!confirm('文档有未保存修改，放弃并重新读取入口吗？'))return;
  if(pluginSettingsID!==id&&pluginSettingsDirty()&&!confirm('插件配置有未保存修改，放弃并切换插件吗？'))return;
- pluginDocumentsBusy=true;
- try{let editors=await api('/api/plugin-document-editors?id='+encodeURIComponent(id));if(pluginSettingsID!==id){pluginSettings=null;renderPluginSettings()}pluginDocuments={id,editors:editors||[],states:Object.create(null)}}finally{pluginDocumentsBusy=false;renderPluginDocuments()}
+ pluginDocumentsBusy=true;$('plugins').inert=true;
+ try{let editors=await api('/api/plugin-document-editors?id='+encodeURIComponent(id));if(pluginSettingsID!==id){
+   pluginSettings=null;pluginSettingsValues=null;pluginSettingsSaved='';pluginActionStates=Object.create(null);renderPluginSettings()
+  }
+  pluginDocuments={id,editors:editors||[],states:Object.create(null)};pluginView('plugindocuments')}finally{$('plugins').inert=false;pluginDocumentsBusy=false;renderPluginDocuments()}
 }
 function renderPluginDocuments(){
+ $('backplugins').disabled=pluginDocumentsBusy;
  let box=$('plugindocuments');box.replaceChildren();if(!pluginDocuments)return;
- let title=document.createElement('h3');title.textContent=pluginDocuments.id+' 文档编辑';box.append(title);
- let close=document.createElement('button');close.textContent='关闭文档编辑';close.disabled=pluginDocumentsBusy;close.onclick=()=>{if(pluginDocumentsDirty()&&!confirm('文档有未保存修改，放弃并关闭吗？'))return;pluginDocuments=null;renderPluginDocuments()};box.append(close);
+ let close=document.createElement('button');close.textContent='关闭文档编辑';close.disabled=pluginDocumentsBusy;close.onclick=()=>{if(pluginDocumentsDirty()&&!confirm('文档有未保存修改，放弃并关闭吗？'))return;pluginDocuments=null;renderPluginDocuments();pluginView(pluginSettings?'pluginsettings':'directory')};box.append(close);
  for(let editor of pluginDocuments.editors){
   let state=pluginDocuments.states[editor.id]||(pluginDocuments.states[editor.id]={values:{},key:'',revision:'',content:'',saved:'',message:'',selector:''});
   let area=document.createElement('fieldset');area.disabled=pluginDocumentsBusy;let legend=document.createElement('legend');legend.textContent=editor.label;area.append(legend);
   if(editor.hint){let hint=document.createElement('p');hint.textContent=editor.hint;area.append(hint)}
-  pluginFields(editor.fields,state.values,area);
+  pluginFields(editor.fields,pluginDefaults(editor.fields,state.values),area);
   let read=document.createElement('button');read.textContent='读取文档';read.onclick=()=>readPluginDocument(editor,state);area.append(read);
   if(state.key){
    let label=document.createElement('p');label.textContent='当前文档：'+state.key+' · '+editor.format+' · '+(state.content===state.saved?'已保存':'有未保存修改');area.append(label);
